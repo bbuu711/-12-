@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>미니 게임 - 틈</title>
+  <link rel="stylesheet" href="minigame.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="combat-layer">
+      <!-- Enemy Side -->
+      <div id="enemy-area">
+        <div id="boss-info" class="hidden">
+          <div class="boss-name">사악한 광대</div>
+          <div class="hp-bar-container">
+            <div id="hp-bar" class="hp-bar"></div>
+          </div>
+          <div class="hp-text"><span id="current-hp">100</span> / 100</div>
+        </div>
+        
+        <div id="enemy-sprite-container" class="sprite-container">
+          <div id="enemy-sprite" class="sprite bunny"></div>
+          <div id="hit-effect" class="hit-effect">💥</div>
+        </div>
+      </div>
+
+      <!-- Player Side -->
+      <div id="player-area">
+        <div id="player-sprite-container" class="sprite-container">
+          <div id="player-sprite" class="sprite aria"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Win Screen overlay -->
+    <div id="win-screen" class="hidden">
+      <h1 class="win-text">WIN!</h1>
+      <button id="btn-back" class="btn">다시 하기</button>
+    </div>
+  </div>
+
+  <script src="minigame.js"></script>
+</body>
+</html>

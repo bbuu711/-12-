@@ -1,0 +1,256 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Press Start 2P', 'Courier New', Courier, monospace;
+  background-color: #000;
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px; /* Mobile constraint */
+  height: 100%;
+  margin: 0 auto;
+  background-image: url('bg_day.jpg');
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.5s ease-in-out;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#game-container.night-mode {
+  background-image: url('bg_night.jpg');
+}
+
+/* Semi-transparent dark overlay to make characters pop */
+#game-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.2);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#combat-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Enemy Area */
+#enemy-area {
+  margin-top: 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#boss-info {
+  text-align: center;
+  color: white;
+  margin-bottom: 20px;
+  width: 80%;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+#boss-info.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boss-name {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 0 #000;
+  color: #ff4757;
+}
+
+.hp-bar-container {
+  width: 100%;
+  height: 20px;
+  background-color: #2f3542;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hp-bar {
+  width: 100%;
+  height: 100%;
+  background-color: #ff4757;
+  transition: width 0.1s ease-out;
+}
+
+.hp-text {
+  margin-top: 5px;
+  font-size: 12px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+#enemy-sprite-container {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CSS Sprites */
+.sprite {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  transition: all 0.3s;
+
+}
+
+.bunny {
+  background-image: url('assets/transparent_bunny.png');
+  /* 4 frames side-by-side, want the 3rd one */
+  background-size: 400% 100%;
+  background-position: 66.66% 0;
+}
+
+.clown {
+  background-image: url('assets/transparent_clown.png');
+  /* clown sprite sheet needs custom positioning. 
+     Guessing front view is roughly left 20-30% */
+  background-size: 300% 100%;
+  background-position: 0% 0;
+  /* add a bit of evil glow */
+  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8));
+}
+
+.hit-effect {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.5);
+}
+
+.hit-effect.active {
+  animation: hitAnim 0.2s ease-out;
+}
+
+@keyframes hitAnim {
+  0% { opacity: 1; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.5) rotate(15deg); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.shake {
+  animation: shakeAnim 0.2s;
+}
+
+@keyframes shakeAnim {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-5px, 5px); }
+  50% { transform: translate(5px, -5px); }
+  75% { transform: translate(-5px, -5px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Player Area */
+#player-area {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+#player-sprite-container {
+  width: 200px;
+  height: 200px;
+}
+
+.aria {
+  background-image: url('assets/transparent_aria.png');
+  /* 3 frames side-by-side, want the 3rd one */
+  background-size: 300% 100%;
+  background-position: 100% 0;
+}
+
+/* Win Screen */
+#win-screen {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+#win-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.win-text {
+  font-size: 60px;
+  color: #ffd700;
+  text-shadow: 0 0 20px #ff6b6b, 2px 2px 0 #000;
+  margin-bottom: 40px;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.btn {
+  padding: 15px 30px;
+  font-size: 16px;
+  font-family: inherit;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2980b9;
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.slide-in-right {
+  animation: slideInRight 1s ease-out forwards;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100vw); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.slide-out-left {
+  animation: slideOutLeft 0.5s ease-in forwards;
+}
+
+@keyframes slideOutLeft {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-100vw); opacity: 0; }
+}
