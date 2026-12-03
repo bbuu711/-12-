@@ -1,4 +1,4 @@
-﻿// --- Audio Effects System (Web Audio API) ---
+// --- Audio Effects System (Web Audio API) ---
 class GameSound {
   constructor() {
     this.ctx = null;
@@ -1027,14 +1027,15 @@ btnSubmit.addEventListener('click', async () => {
         created_at: nowTimestamp
       };
     }
-    // Route dynamically: beta_testers if form exists, standard_results if it is the standard version
-    const tableName = document.getElementById('screen-form') ? 'beta_tester' : 'NPC_tester';
-    const response = await fetch(`https://btnrstfbvynsmzzxwcfy.supabase.co/rest/v1/${tableName}`, {
+    // Results table in the new Supabase project
+    const tableName = 'NPC_tester';
+    const SUPABASE_URL = 'https://dbgwxhcseumuclpkbhdg.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_PdnUuN1J7xDkzuh_WAscMg_hwfPpAgS';
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/${tableName}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0bnJzdGZidnluc216enh3Y2Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTU2OTcsImV4cCI6MjEwMDQ3MTY5N30.-fhusuRmMexuUTwUT4R9ZX1oFM5l1R57xyj3BvW5Y_Y",
-        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0bnJzdGZidnluc216enh3Y2Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTU2OTcsImV4cCI6MjEwMDQ3MTY5N30.-fhusuRmMexuUTwUT4R9ZX1oFM5l1R57xyj3BvW5Y_Y",
+        "apikey": SUPABASE_KEY,
         "Prefer": "return=minimal"
       },
       body: JSON.stringify(payload)
