@@ -281,7 +281,7 @@ const enneaTypes = {
 
 // Result images (place files at assets/types/type{N}.png)
 function getTypeImage(n) {
-  return `/assets/types/type${n}.png`;
+  return `/assets/types/type${n}.${n <= 2 ? 'png' : 'jpg'}`;
 }
 
 // --- Per-type result details (narrative, strengths, weaknesses, tips, compatibility) ---
@@ -487,7 +487,7 @@ const enneaDetail = {
 };
 
 // Preload hero sprites for the quiz stage
-['hero_front', 'hero_side'].forEach(n => { const im = new Image(); im.src = `assets/${n}.png`; });
+['hero_walk'].forEach(n => { const im = new Image(); im.src = `assets/${n}.png`; });
 
 // Radar chart (single combined graph of the 9 type scores)
 function renderRadar(container, scores, topType) {
@@ -787,11 +787,54 @@ introSystemBox.addEventListener('click', () => {
   }
 });
 
-// Convert quiz progress (0-100) into a left% that keeps the whole hero inside the stage
+// --- Quiz stage hero: walking + items collected from answers ---
+const heroItemsByType = { 1: '🕰️', 2: '💘', 3: '🏆', 4: '🪞', 5: '📜', 6: '🔮', 7: '🎈', 8: '⚔️', 9: '🍀' };
+// Item slots around the hero, as % of the hero box (center points)
+const heroItemSlots = [[118, 24], [-18, 30], [122, 54], [-22, 58], [98, 0], [2, 4], [116, 84], [-16, 86], [50, -6]];
+const HERO_SIDE_MARGIN = 54; // px reserved on each side so floating items never get clipped
+let heroVisible = false;
+let heroItemCount = 0;
+let heroWalkTimer = null;
+
+// Convert quiz progress (0-100) into a left% that keeps the hero AND its items inside the stage
 function stageLeftPct(progress) {
   const stage = document.getElementById('quiz-stage');
-  const half = stage && stage.clientWidth ? ((gameCharacter.offsetWidth / 2) / stage.clientWidth) * 100 + 1 : 20;
+  if (!stage || !stage.clientWidth) return '35%';
+  const half = Math.min(50, ((gameCharacter.offsetWidth / 2 + HERO_SIDE_MARGIN) / stage.clientWidth) * 100);
   return `${half + (100 - 2 * half) * (progress / 100)}%`;
+}
+
+function heroWalkTo(leftValue, ms) {
+  gameCharacter.style.setProperty('--walk-ms', ms + 'ms');
+  gameCharacter.classList.remove('cheer');
+  gameCharacter.classList.add('walking');
+  void gameCharacter.offsetWidth; // make sure the transition starts from the current spot
+  gameCharacter.style.left = leftValue;
+  clearTimeout(heroWalkTimer);
+  heroWalkTimer = setTimeout(() => gameCharacter.classList.remove('walking'), ms);
+}
+
+// Hero enters from the left edge of the stage (after gender selection)
+function showHero() {
+  heroVisible = true;
+  gameCharacter.style.setProperty('--walk-ms', '0ms');
+  gameCharacter.style.display = 'block';
+  gameCharacter.style.left = '-30%';
+  void gameCharacter.offsetWidth;
+}
+
+function addHeroItem(typeNum, stepScore) {
+  if (!heroVisible || heroItemCount >= heroItemSlots.length) return;
+  const wrap = document.getElementById('hero-items');
+  const [x, y] = heroItemSlots[heroItemCount];
+  heroItemCount++;
+  const el = document.createElement('div');
+  el.className = 'hero-item' + (stepScore >= 10 ? ' rare' : '');
+  el.style.left = x + '%';
+  el.style.top = y + '%';
+  el.innerHTML = `<span style="animation-delay:${(heroItemCount % 4) * 0.4}s">${heroItemsByType[typeNum]}</span>`;
+  wrap.appendChild(el);
+  equippedItems.push(heroItemsByType[typeNum]);
 }
 function startQuiz() {
   screenIntro.classList.remove('active');
@@ -799,11 +842,20 @@ function startQuiz() {
   setTimeout(() => {
     screenQuiz.classList.add('active');
     
-    // Move character to the top-half stage
-    gameCharacter.style.display = 'block';
+    // Put the hero on the top-half stage, hidden until gender is chosen
     document.getElementById('quiz-stage').appendChild(gameCharacter);
-    gameCharacter.style.left = stageLeftPct(0);
+    gameCharacter.style.display = 'none';
     gameCharacter.style.transform = 'translateX(-50%)';
+    let heroItems = document.getElementById('hero-items');
+    if (!heroItems) {
+      heroItems = document.createElement('div');
+      heroItems.id = 'hero-items';
+      heroItems.className = 'hero-items';
+      gameCharacter.appendChild(heroItems);
+    }
+    heroItems.innerHTML = '';
+    heroItemCount = 0;
+    heroVisible = false;
     
     loadQuestion(0);
   }, 400);
@@ -839,13 +891,10 @@ function loadQuestion(index) {
     document.documentElement.style.setProperty('--progress-ratio', (index - 1) / (quizData.length - 2));
   }
   
-  // Move character
-  if (gameCharacter) {
-    gameCharacter.classList.add('walking');
-    gameCharacter.style.left = stageLeftPct(percentage);
-    setTimeout(() => {
-      gameCharacter.classList.remove('walking');
-    }, 600);
+  // Move character (hidden during the gender step)
+  if (gameCharacter && heroVisible) {
+    const entering = gameCharacter.style.left === '-30%';
+    heroWalkTo(stageLeftPct(percentage), entering ? 1600 : 900);
   }
 
   quizCard.style.display = 'none';
@@ -1083,6 +1132,7 @@ btnNext.addEventListener('click', () => {
     const selectedOption = qData.options[selectedOptions[0]];
     userGender = selectedOption.gender;
     userChoices[0] = selectedOption.text;
+    showHero();
   } else if (qData.type === 'likert') {
     const parts = [];
     likertAnswers.forEach((oIdx, sIdx) => {
@@ -1091,6 +1141,12 @@ btnNext.addEventListener('click', () => {
       parts.push(`${qData.letter}${sIdx + 1}:${opt.text}(${opt.score})`);
     });
     userChoices[currentQuestionIndex] = parts.join(', ');
+    // Strong agreement (score 8+ out of 10) drops a type item next to the hero
+    const stepScore = likertAnswers.reduce((s, oIdx) => s + likertOptions[oIdx].score, 0);
+    if (stepScore >= 8) {
+      const t = qData.typeNum;
+      setTimeout(() => addHeroItem(t, stepScore), 450);
+    }
   } else if (qData.type === 'essay') {
     const prefix = (currentQuestionIndex === 4) ? "[해시태그 이유] " : "[공감 계기] ";
     userChoices[currentQuestionIndex] = prefix + selectedOptions[0];
@@ -1115,13 +1171,9 @@ btnNext.addEventListener('click', () => {
     loadQuestion(currentQuestionIndex + 1);
   } else {
     progressBar.style.width = '100%';
-    if (gameCharacter) {
-      gameCharacter.classList.add('walking');
-      gameCharacter.style.left = '100%';
-      setTimeout(() => {
-        gameCharacter.classList.remove('walking');
-        gameCharacter.style.display = 'none';
-      }, 500);
+    if (gameCharacter && heroVisible) {
+      heroWalkTo(stageLeftPct(100), 900);
+      setTimeout(() => gameCharacter.classList.add('cheer'), 950);
     }
     
     // Add Celebration overlay temporarily
