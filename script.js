@@ -1,4 +1,4 @@
-// --- Audio Effects System (Web Audio API) ---
+﻿// --- Audio Effects System (Web Audio API) ---
 class GameSound {
   constructor() {
     this.ctx = null;
@@ -165,129 +165,136 @@ const quizData = [
     ]
   },
   {
-    type: 'single',
-    systemMessage: "[모닥불] \"당신이 게임 속 NPC가 된다면 어떤 캐릭터일까요?\n첫 번째 질문부터 차근차근 시작해보자.\"",
-    title: "STEP 1. NPC 성격 설정",
-    question: "Q. NPC마다 성격에 따라 대사와 행동이 달라집니다.\n가장 나와 가까운 것을 선택해주세요.",
-    options: [
-      { text: "처음 보는 사람에게도 먼저 말을 건다.", scores: { social: 3, emotional: 1 } },
-      { text: "친해질 때까지 상대를 지켜보는 편이다.", scores: { rational: 3, orderly: 1 } },
-      { text: "새로운 일이 생기면 일단 도전해본다.", scores: { social: 3, emotional: 1 } },
-      { text: "계획보다 즉흥적으로 움직인다.", scores: { emotional: 4 } }
-    ]
+    type: 'likert',
+    typeNum: 2,
+    letter: 'A',
+    systemMessage: "[모닥불] \"좋아, 이제 본격적으로 네 마음을 들여다볼게.\\n솔직하게 골라줘!\"",
+    title: "STEP 1. 마음의 조각 A",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["나는 친구들이 나에게 의지할 때 기분이 좋다.","나는 타인의 호감을 얻기 위해 노력한다."]
   },
   {
-    type: 'single',
-    systemMessage: "[모닥불] \"바쁜 일상이네.\n그럼 쉴 때는 주로 뭐 해?\"",
-    title: "STEP 2. NPC의 일상",
-    question: "쉬는 날에는 주로 어떻게 시간을 보내나요?\nex) 주말, 학교/퇴근후",
-    options: [
-      { text: "친구 혹은 애인을 만난다.", scores: { social: 4 } },
-      { text: "집에서 쉰다(넷플릭스 등).", scores: { emotional: 3, orderly: 1 } },
-      { text: "취미를 즐긴다(여행, 맛집탐방, DIY 등).", scores: { emotional: 2, social: 2 } },
-      { text: "자격증/스터디(자기계발) 한다.", scores: { rational: 2, orderly: 2 } }
-    ]
+    type: 'likert',
+    typeNum: 3,
+    letter: 'B',
+    systemMessage: "[모닥불] \"잘하고 있어. 다음 질문이야.\"",
+    title: "STEP 2. 마음의 조각 B",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["성공만이 애정을 획득할 수 있다고 믿는다.","과정보다 결과를 중시한다."]
   },
   {
-    type: 'single',
-    systemMessage: "[모닥불] \"이제 너의 NPC를 나타내는 '메인 키워드'를 알아보자!\"",
-    title: "STEP 3. 메인 해시태그",
-    question: "현재 당신 NPC에게 해당하는 '틈'에 대한 메인 해시태그는 무엇인가요?\nex) 고민, 관심사 등",
-    options: [
-      { text: "진로/취업", scores: { rational: 3, orderly: 1 }, item: "🗒️" },
-      { text: "인간관계", scores: { social: 3, emotional: 1 }, item: "💌" },
-      { text: "연애", scores: { emotional: 3, social: 1 }, item: "❤️" },
-      { text: "경제", scores: { rational: 1, orderly: 3 }, item: "💰" },
-      { text: "기타", scores: { emotional: 1, rational: 1 }, item: "⚙️" }
-    ]
+    type: 'likert',
+    typeNum: 4,
+    letter: 'C',
+    systemMessage: "[모닥불] \"음... 흥미로운데? 계속 가보자.\"",
+    title: "STEP 3. 마음의 조각 C",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["다른 사람들과는 다른 독특한 감정을 가지고 있다.","이방인처럼 느낄 때가 많다."]
   },
   {
-    type: 'multiple',
-    systemMessage: "[모닥불] \"아하, 그렇구나.\n그럼 이제 네가 숨기고 있는 히든 설정을 엿볼까? (여러 개 골라도 돼)\"",
-    title: "STEP 4. 💬 NPC 회복 시 공개되는 설정",
-    question: "플레이어와 친밀도 수치를 초과하면 공개되는 당신 NPC의 히든 설정입니다. 가장 어울리는 설정을 선택해주세요.(중복 선택 가능)",
-    options: [
-      { text: "🌿 마음을 다스리는 나만의 방법이 있다.", scores: { orderly: 3, rational: 1 } },
-      { text: "🎨 남들과 다른 취향이나 스타일이 있다.", scores: { emotional: 3, social: 1 } },
-      { text: "🧭 소중하게 지키는 가치가 있다.", scores: { rational: 2, orderly: 2 } },
-      { text: "🔒 아직 누구에게도 말하지 못한 비밀이 있다.", scores: { emotional: 4 } }
-    ]
+    type: 'likert',
+    typeNum: 5,
+    letter: 'D',
+    systemMessage: "[모닥불] \"벌써 절반 가까이 왔어!\"",
+    title: "STEP 4. 마음의 조각 D",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["나의 관심사는 나를 둘러싼 세계를 이해하는 것이다.","나는 시간이나 돈을 아끼는 경향이 있다."]
   },
   {
-    type: 'multiple',
-    maxChoices: 2,
-    systemMessage: "[모닥불] \"마지막이야.\n아무도 모르는 네 마음속 '틈'을 들여다볼게.\"",
-    title: "STEP 5. 마음속 ‘틈’",
-    question: "모든 NPC에게는 플레이어가 쉽게 볼 수 없는 **‘틈’**이 존재합니다.\n가장 공감되는 문장을 선택해주세요. (최대 2개 선택 가능)",
-    options: [
-      { text: "항상 괜찮은 척하지만 혼자 생각이 많다.", scores: { emotional: 2, rational: 2 } },
-      { text: "쉬고 싶지만 계속 달려야 할 것 같다.", scores: { orderly: 3, rational: 1 } },
-      { text: "남들의 기대에 맞추려고 노력하는 편이다.", scores: { social: 3, emotional: 1 } },
-      { text: "진짜 내 모습을 아직 잘 모르겠다.", scores: { orderly: 2, social: 2 } },
-      { text: "사람들과 함께 있어도 가끔 외롭다.", scores: { social: 2, emotional: 2 } }
-    ]
+    type: 'likert',
+    typeNum: 6,
+    letter: 'E',
+    systemMessage: "[모닥불] \"네 NPC의 윤곽이 조금씩 보이기 시작해.\"",
+    title: "STEP 5. 마음의 조각 E",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["나는 모든 일에서 안정을 중요하게 생각한다.","나는 명확한 지침이 있을 때 일의 능률이 오른다."]
+  },
+  {
+    type: 'likert',
+    typeNum: 7,
+    letter: 'F',
+    systemMessage: "[모닥불] \"조금만 더 힘내!\"",
+    title: "STEP 6. 마음의 조각 F",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["나는 여러 가지 일들을 즐기며 새로운 경험을 갈망한다.","나는 한 가지 일에 정착하기가 어렵다."]
+  },
+  {
+    type: 'likert',
+    typeNum: 8,
+    letter: 'G',
+    systemMessage: "[모닥불] \"거의 다 왔어.\"",
+    title: "STEP 7. 마음의 조각 G",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["나는 늘 강해야 된다고 생각한다.","나는 다른 사람들이 말하기 어려워하는 것을 이야기한다."]
+  },
+  {
+    type: 'likert',
+    typeNum: 9,
+    letter: 'H',
+    systemMessage: "[모닥불] \"마지막 직전이야!\"",
+    title: "STEP 8. 마음의 조각 H",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["나는 안전한 해결책을 원하고 되도록 갈등을 피한다.","나는 감정의 동요가 많지 않은 원만한 사람이다."]
+  },
+  {
+    type: 'likert',
+    typeNum: 1,
+    letter: 'I',
+    systemMessage: "[모닥불] \"마지막 질문이야!\"",
+    title: "STEP 9. 마음의 조각 I",
+    question: "다음 문장이 나와 얼마나 비슷한가요?",
+    statements: ["나의 행동은 원칙에 기초를 둔다.","나는 완벽을 위해 끝까지 참고 노력한다."]
   }
 ];
 
-// --- Archetype Mapping ---
-const archetypes = {
-  emotional: {
-    name: "생각에 잠긴 감성 시인",
-    badge: "✍️",
-    tagline: "#감성주의 #예술가 #따뜻한_치유",
-    description: "마법사의 장난으로 감정이 늘 겉돌지만, 깊은 내면에는 따뜻한 온기가 가득한 NPC입니다. 슬픈 눈으로 웃으며 마을 한편에서 조용히 풍경을 그리거나 음악을 연주하고 있을 거예요. 이 NPC와 친해지면 숨겨진 히든 에피소드를 감상할 수 있습니다.",
-    item: "노을빛 엽서",
-    interaction: "조용한 산책 동행",
-    compatPerfect: "어딜가나 눈에 띄는 활동가",
-    compatWorst: "묵묵하게 곁을 지키는 기사"
-  },
-  rational: {
-    name: "냉철한 분석가 학자",
-    badge: "🧪",
-    tagline: "#전략가 #이성적 #다재다능 #효율중심",
-    description: "마을의 얽히고설킨 마법의 코드를 해독하기 위해 밤낮으로 분석하는 전략가형 NPC입니다. 늘 이성적이고 차분하지만, 마을 축제나 모험의 승리 공식을 설계해 주는 든든한 동반자입니다. 성장을 돕는 핵심 가이드를 제공합니다.",
-    item: "비밀의 나침반",
-    interaction: "스킬트리 분석 상담",
-    compatPerfect: "묵묵하게 곁을 지키는 기사",
-    compatWorst: "어딜가나 눈에 띄는 활동가"
-  },
-  social: {
-    name: "어딜가나 눈에 띄는 활동가",
-    badge: "🎉",
-    tagline: "#다정다감 #파티러버 #매혹적 #인싸",
-    description: "우울한 미스터리 마을을 밝히기 위해 매일 아기자기한 홈파티를 기획하는 활기찬 NPC입니다! 수많은 모임 일정과 소중한 인연을 맺는 것이 가장 큰 낙입니다. 이 NPC의 집에 초대받으면 온갖 귀여운 수집품들을 구경할 수 있습니다.",
-    item: "은하수 전구",
-    interaction: "러블리 홈파티 초대",
-    compatPerfect: "생각에 잠긴 감성 시인",
-    compatWorst: "냉철한 분석가 학자"
-  },
-  orderly: {
-    name: "묵묵하게 곁을 지키는 기사",
-    badge: "🛡️",
-    tagline: "#완벽주의 #충실함 #규칙적 #강인함",
-    description: "마을의 질서와 가이드라인을 철저히 지키는 듬직한 NPC입니다. 묵묵히 정해진 일과와 아르바이트를 해내며, 마을의 역사와 규칙을 기록합니다. 처음에는 다가가기 어렵지만, 시간이 지날수록 누구보다 단단한 의지가 되어줍니다.",
-    item: "가죽 양장본 일기장",
-    interaction: "마을 순찰 동행",
-    compatPerfect: "냉철한 분석가 학자",
-    compatWorst: "생각에 잠긴 감성 시인"
-  }
+// Likert options: 아니다=1, 보통이다=3, 그렇다=5
+const likertOptions = [
+  { text: '아니다', score: 1 },
+  { text: '보통이다', score: 3 },
+  { text: '그렇다', score: 5 }
+];
+
+// Tie-break priority: F(7) > A(2) > H(9), then alphabetical B, C, D, E, G, I
+const tiePriority = [7, 2, 9, 3, 4, 5, 6, 8, 1];
+
+// --- Enneagram Type Mapping ---
+const enneaTypes = {
+  1: { name: '개혁가', badge: '⚖️', tagline: '#원칙주의 #완벽주의 #올곧음',
+       description: '옳고 그름에 대한 단단한 내면의 기준을 가진 NPC입니다. 마을의 작은 흐트러짐도 그냥 지나치지 못하고, 끝까지 참고 노력해 더 나은 모습으로 다듬어냅니다.' },
+  2: { name: '조력가', badge: '💝', tagline: '#다정함 #헌신 #함께하는마음',
+       description: '누군가 자신에게 기댈 때 가장 빛나는 NPC입니다. 마을 사람들의 작은 변화도 먼저 알아채고 따뜻하게 손을 내밉니다.' },
+  3: { name: '성취가', badge: '🏆', tagline: '#목표지향 #결과중심 #열정',
+       description: '목표를 향해 누구보다 빠르게 달리는 NPC입니다. 결과로 증명하는 것을 중요하게 여기며, 마을에 활기찬 추진력을 불어넣습니다.' },
+  4: { name: '예술가', badge: '🎨', tagline: '#고유함 #감수성 #특별함',
+       description: '남들과는 다른 자신만의 감정과 색을 가진 NPC입니다. 때로는 이방인처럼 느끼지만, 그 독특함이 마을에 깊은 울림을 줍니다.' },
+  5: { name: '관찰자', badge: '🔍', tagline: '#탐구 #객관적시선 #지식수집',
+       description: '한 발짝 떨어져 세계를 관찰하고 이해하려는 NPC입니다. 조용히 기록하고 분석하며, 아무도 모르는 마을의 비밀을 알고 있을지도 모릅니다.' },
+  6: { name: '충실가', badge: '🛡️', tagline: '#안정 #신뢰 #책임감',
+       description: '안전과 신뢰를 무엇보다 소중히 여기는 NPC입니다. 명확한 길이 보이면 누구보다 성실하게 걸어가며, 마을을 든든하게 지켜줍니다.' },
+  7: { name: '낙천가', badge: '🎈', tagline: '#호기심 #새로운경험 #자유로움',
+       description: '새로운 경험과 즐거움을 찾아 마을 곳곳을 누비는 NPC입니다. 한곳에 머무르긴 어렵지만, 가는 곳마다 웃음과 설렘을 남깁니다.' },
+  8: { name: '도전자', badge: '🔥', tagline: '#강인함 #솔직함 #리더십',
+       description: '늘 강해야 한다고 믿는 NPC입니다. 남들이 망설이는 말도 거침없이 꺼내며, 위기의 순간 가장 먼저 앞장섭니다.' },
+  9: { name: '평화주의자', badge: '🕊️', tagline: '#평온 #조화 #포용',
+       description: '갈등보다 조화를 원하는 NPC입니다. 잔잔한 호수처럼 감정의 동요가 적고, 곁에 있으면 누구나 편안함을 느낍니다.' }
 };
+
+// Result images (place files at assets/types/type{N}.jpg)
+function getTypeImage(n) {
+  return `/assets/types/type${n}.jpg`;
+}
 
 // --- App State ---
 let currentQuestionIndex = 0;
 let userGender = 'female'; // Store user's selected gender
-let dominantType = 'emotional'; // Store user's dominant archetype globally
+let dominantType = 7; // Store user's dominant enneagram type globally
 let userChoices = []; // Store user's choices for each question
 let introMsgIndex = 0; // Index for pre-gender quiz intro messages
 let equippedItems = [];
 
 let selectedOptionIndex = null;
-let userScores = {
-  emotional: 0,
-  rational: 0,
-  social: 0,
-  orderly: 0
-};
+let userScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+let likertAnswers = []; // per-statement selected option index for the current step
 let isTyping = false;
 let typingTimer = null;
 
@@ -545,19 +552,11 @@ function startQuiz() {
   setTimeout(() => {
     screenQuiz.classList.add('active');
     
-    // Move character to progress bar
+    // Move character to the top-half stage
     gameCharacter.style.display = 'block';
-    const progressContainer = document.querySelector('.quiz-progress-container');
-    progressContainer.style.position = 'relative'; 
-    progressContainer.appendChild(gameCharacter);
-    
-    gameCharacter.style.transition = 'left 0.5s ease-in-out';
-    gameCharacter.style.position = 'absolute';
-    gameCharacter.style.top = '-85px'; // sit on top of the bar
-    gameCharacter.style.bottom = 'auto';
-    gameCharacter.style.left = '0%';
-    gameCharacter.style.transform = 'translateX(0)'; // Position just ahead of the line
-    gameCharacter.style.backgroundPosition = '-180px 0'; // right facing
+    document.getElementById('quiz-stage').appendChild(gameCharacter);
+    gameCharacter.style.left = '15%';
+    gameCharacter.style.transform = 'translateX(-50%)';
     
     loadQuestion(0);
   }, 400);
@@ -596,10 +595,10 @@ function loadQuestion(index) {
   // Move character
   if (gameCharacter) {
     gameCharacter.classList.add('walking');
-    gameCharacter.style.left = `${percentage}%`;
+    gameCharacter.style.left = `${15 + percentage * 0.7}%`;
     setTimeout(() => {
       gameCharacter.classList.remove('walking');
-    }, 500);
+    }, 600);
   }
 
   quizCard.style.display = 'none';
@@ -699,7 +698,33 @@ quizSystemBox.addEventListener('click', () => {
       questionTitle.innerHTML = `<span style="color:#aaa; font-size:14px;">${qData.title}</span><br><br>${formattedQ}`;
       optionsList.innerHTML = '';
       
-      if (qData.type === 'essay') {
+      if (qData.type === 'likert') {
+        likertAnswers = qData.statements.map(() => null);
+        qData.statements.forEach((stmt, sIdx) => {
+          const item = document.createElement('div');
+          item.className = 'likert-item';
+          item.innerHTML = `<div class="likert-text">${sIdx + 1}. ${stmt}</div><div class="likert-options"></div>`;
+          const optWrap = item.querySelector('.likert-options');
+          likertOptions.forEach((opt, oIdx) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'likert-btn';
+            b.id = `likert-${currentQuestionIndex}-${sIdx}-${oIdx}`;
+            b.textContent = opt.text;
+            b.addEventListener('click', () => {
+              sound.playClick();
+              likertAnswers[sIdx] = oIdx;
+              optWrap.querySelectorAll('.likert-btn').forEach((el, i) => el.classList.toggle('selected', i === oIdx));
+              const done = likertAnswers.every(a => a !== null);
+              btnNext.disabled = !done;
+              btnNext.className = done ? 'btn btn-primary' : 'btn btn-disabled';
+              selectedOptions = done ? likertAnswers.slice() : [];
+            });
+            optWrap.appendChild(b);
+          });
+          optionsList.appendChild(item);
+        });
+      } else if (qData.type === 'essay') {
         optionsList.innerHTML = `
           <div class="essay-container">
             <textarea id="essay-input" placeholder="여기에 답변을 작성해주세요..."></textarea>
@@ -808,6 +833,14 @@ btnNext.addEventListener('click', () => {
     const selectedOption = qData.options[selectedOptions[0]];
     userGender = selectedOption.gender;
     userChoices[0] = selectedOption.text;
+  } else if (qData.type === 'likert') {
+    const parts = [];
+    likertAnswers.forEach((oIdx, sIdx) => {
+      const opt = likertOptions[oIdx];
+      userScores[qData.typeNum] += opt.score;
+      parts.push(`${qData.letter}${sIdx + 1}:${opt.text}(${opt.score})`);
+    });
+    userChoices[currentQuestionIndex] = parts.join(', ');
   } else if (qData.type === 'essay') {
     const prefix = (currentQuestionIndex === 4) ? "[해시태그 이유] " : "[공감 계기] ";
     userChoices[currentQuestionIndex] = prefix + selectedOptions[0];
@@ -858,69 +891,58 @@ function showResults() {
   screenQuiz.classList.remove('active');
   document.documentElement.style.setProperty('--progress-ratio', 1);
   
-  // Determine dominant archetype
-   dominantType = 'emotional';
+  // Determine dominant enneagram type (ties: F7 > A2 > H9 > alphabetical)
+  dominantType = tiePriority[0];
   let maxScore = -1;
-  
-  for (const [type, score] of Object.entries(userScores)) {
-    if (score > maxScore) {
-      maxScore = score;
-      dominantType = type;
+  tiePriority.forEach(n => {
+    if (userScores[n] > maxScore) {
+      maxScore = userScores[n];
+      dominantType = n;
     }
-  }
-  
-  // Render Result Screen Data
-  const details = archetypes[dominantType];
-  
+  });
+
+  const details = enneaTypes[dominantType];
   resultBadge.textContent = details.badge;
-  resultNpcName.textContent = details.name;
+  resultNpcName.textContent = `${dominantType}번 유형 · ${details.name}`;
   resultTagline.textContent = details.tagline;
   resultDescription.textContent = details.description;
-  resultItem.textContent = details.item;
-  resultInteraction.textContent = details.interaction;
-  resultCompatPerfect.textContent = details.compatPerfect;
-  resultCompatWorst.textContent = details.compatWorst;
-  
-  // Calculate proportional percentages for progress bars
-  const total = userScores.emotional + userScores.rational + userScores.social + userScores.orderly;
-  
-  const pctEmotional = Math.round((userScores.emotional / total) * 100);
-  const pctRational = Math.round((userScores.rational / total) * 100);
-  const pctSocial = Math.round((userScores.social / total) * 100);
-  const pctOrderly = 100 - (pctEmotional + pctRational + pctSocial);
-  
-  // Animate stat bars
-  animateStatBar(statEmotional, valEmotional, pctEmotional);
-  animateStatBar(statRational, valRational, pctRational);
-  animateStatBar(statSocial, valSocial, pctSocial);
-  animateStatBar(statOrderly, valOrderly, pctOrderly);
-  
-  // Render character preview (Start with orderly - '묵묵하게 곁을 지키는 기사')
+
+  // Hide legacy sections not used by the enneagram result
+  document.querySelectorAll('.meta-section, .compatibility-section').forEach(el => el.style.display = 'none');
+
+  // 9-type score bars (max 10 points per type)
+  const statsSection = document.querySelector('.stats-section');
+  statsSection.querySelector('.section-title').textContent = '유형별 점수';
+  const barsWrap = statsSection.querySelector('.stat-bars');
+  barsWrap.innerHTML = '';
+  [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(n => {
+    const row = document.createElement('div');
+    row.className = 'ennea-bar-row' + (n === dominantType ? ' top' : '');
+    row.innerHTML = `<span>${n}번 ${enneaTypes[n].name}</span>
+      <div class="ennea-bar-track"><div class="ennea-bar-fill"></div></div>
+      <span class="ennea-bar-val">${userScores[n]}</span>`;
+    barsWrap.appendChild(row);
+    setTimeout(() => {
+      row.querySelector('.ennea-bar-fill').style.width = `${(userScores[n] / 10) * 100}%`;
+    }, 700);
+  });
+
+  // Result image (falls back to badge if the image file is missing)
   const previewContainer = document.getElementById('result-character-preview');
   const btnDetail = document.getElementById('btn-detail');
-  
-  if (dominantType === 'orderly') {
-    const portraitImg = userGender === 'male' ? '/assets/knight_male_portrait_trans.png' : '/assets/knight_female_portrait_trans.png';
-    previewContainer.innerHTML = `<img src="${portraitImg}">`;
+  const img = new Image();
+  img.alt = `${dominantType}번 ${details.name}`;
+  img.onload = () => {
+    previewContainer.innerHTML = '';
+    previewContainer.appendChild(img);
     btnDetail.style.display = 'block';
-  } else if (dominantType === 'social') {
-    const portraitImg = userGender === 'male' ? '/assets/activity_male_portrait_trans.png' : '/assets/activity_female_portrait_trans.png';
-    previewContainer.innerHTML = `<img src="${portraitImg}">`;
-    btnDetail.style.display = 'block';
-  } else if (dominantType === 'rational') {
-    const portraitImg = userGender === 'male' ? '/assets/scholar_male_portrait_trans.png' : '/assets/scholar_female_portrait_trans.png';
-    previewContainer.innerHTML = `<img src="${portraitImg}">`;
-    btnDetail.style.display = 'block';
-  } else if (dominantType === 'emotional') {
-    const portraitImg = userGender === 'male' ? '/assets/poet_male_portrait_trans.png' : '/assets/poet_female_portrait_trans.png';
-    previewContainer.innerHTML = `<img src="${portraitImg}">`;
-    btnDetail.style.display = 'block';
-  } else {
-    // Fallback badge icon for other types
-    previewContainer.innerHTML = `<div style="font-size: 3.5rem; text-align: center; line-height: 130px;">${details.badge}</div>`;
+  };
+  img.onerror = () => {
+    previewContainer.innerHTML = `<div style="font-size: 4rem; text-align: center;">${details.badge}</div>`;
     btnDetail.style.display = 'none';
-  }
-  
+  };
+  img.src = getTypeImage(dominantType);
+
   setTimeout(() => {
     screenResult.classList.add('active');
   }, 500);
@@ -933,15 +955,7 @@ if (btnDetail) {
     sound.playClick();
     const modal = document.getElementById('illust-modal');
     const img = document.getElementById('illust-img');
-    if (dominantType === 'orderly') {
-      img.src = userGender === 'male' ? '/assets/knight_male_illust_v2.jpg' : '/assets/knight_female_illust_v2.jpg';
-    } else if (dominantType === 'social') {
-      img.src = userGender === 'male' ? '/assets/activity_male_illust.jpg' : '/assets/activity_female_illust.jpg';
-    } else if (dominantType === 'rational') {
-      img.src = userGender === 'male' ? '/assets/scholar_male_illust.jpg' : '/assets/scholar_female_illust.jpg';
-    } else if (dominantType === 'emotional') {
-      img.src = userGender === 'male' ? '/assets/poet_male_illust.jpg' : '/assets/poet_female_illust.jpg';
-    }
+    img.src = getTypeImage(dominantType);
     modal.classList.add('active');
   });
 }
@@ -1034,7 +1048,7 @@ btnSubmit.addEventListener('click', async () => {
       throw new Error(`서버 응답 오류 (${response.status}): ${errBody}`);
     }
 
-    alert("베타테스트 결과가 성공적으로 제출되었습니다!\n소중한 의견 감사드립니다.");
+    alert("결과가 성공적으로 제출되었습니다!\n소중한 의견 감사드립니다.");
     btnSubmit.textContent = "제출 완료";
     btnSubmit.style.background = "#4CAF50"; // Green color
     btnSubmit.style.color = "#fff";
