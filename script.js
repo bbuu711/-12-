@@ -279,9 +279,9 @@ const enneaTypes = {
        description: '갈등보다 조화를 원하는 NPC입니다. 잔잔한 호수처럼 감정의 동요가 적고, 곁에 있으면 누구나 편안함을 느낍니다.' }
 };
 
-// Result images (place files at assets/types/type{N}.jpg)
+// Result images (place files at assets/types/type{N}.png)
 function getTypeImage(n) {
-  return `/assets/types/type${n}.jpg`;
+  return `/assets/types/type${n}.png`;
 }
 
 // --- App State ---
