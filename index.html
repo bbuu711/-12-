@@ -104,71 +104,49 @@
 
         <div class="result-body">
           <div class="result-character-preview" id="result-character-preview"></div>
+
+          <!-- 서사 -->
           <div class="profile-section">
-            <h4 class="section-title">주민 상세 데이터</h4>
-            <p class="result-description" id="result-description">
-              마법사의 장난으로 감정이 늘 겉돌지만, 깊은 내면에는 따뜻한 온기가 가득한 NPC입니다. 
-              슬픈 눈으로 웃으며 마을 한편에서 조용히 풍경을 그리거나 음악을 연주하고 있을 거예요. 
-              이 NPC와 친해지면 숨겨진 히든 에피소드를 감상할 수 있습니다.
-            </p>
+            <h4 class="section-title">📖 서사</h4>
+            <p class="result-description" id="result-description"></p>
           </div>
 
-          <!-- Radar/Bar Chart for Stats -->
-          <div class="stats-section">
-            <h4 class="section-title">NPC 성향 스탯</h4>
-            <div class="stat-bars">
-              <div class="stat-item">
-                <div class="stat-label">감성 (Emotional)</div>
-                <div class="stat-bar-wrapper">
-                  <div class="stat-bar" id="stat-emotional" style="width: 80%"></div>
-                  <span class="stat-value" id="val-emotional">80%</span>
-                </div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-label">이성 (Rational)</div>
-                <div class="stat-bar-wrapper">
-                  <div class="stat-bar" id="stat-rational" style="width: 20%"></div>
-                  <span class="stat-value" id="val-rational">20%</span>
-                </div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-label">사교 (Social)</div>
-                <div class="stat-bar-wrapper">
-                  <div class="stat-bar" id="stat-social" style="width: 50%"></div>
-                  <span class="stat-value" id="val-social">50%</span>
-                </div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-label">규율 (Orderly)</div>
-                <div class="stat-bar-wrapper">
-                  <div class="stat-bar" id="stat-orderly" style="width: 40%"></div>
-                  <span class="stat-value" id="val-orderly">40%</span>
-                </div>
-              </div>
+          <!-- 장점 / 보완점 -->
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4 class="pc-title">✨ 장점</h4>
+              <ul id="result-pros"></ul>
+            </div>
+            <div class="pc-box cons">
+              <h4 class="pc-title">🔧 보완점</h4>
+              <ul id="result-cons"></ul>
             </div>
           </div>
 
-          <div class="meta-section">
-            <div class="meta-box">
-              <span class="meta-label">추천 아이템</span>
-              <span class="meta-value" id="result-item">노을빛 엽서</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-label">상호작용</span>
-              <span class="meta-value" id="result-interaction">조용한 산책 동행</span>
-            </div>
+          <!-- 극복방법 -->
+          <div class="profile-section">
+            <h4 class="section-title">🌱 극복방법</h4>
+            <ul class="overcome-list" id="result-overcome"></ul>
           </div>
 
-          <!-- Compatibility section -->
+          <!-- 궁합 -->
           <div class="compatibility-section">
             <div class="compat-box perfect">
-              <div class="compat-label">최상의 케미 NPC</div>
-              <div class="compat-name" id="result-compat-perfect">파티 러버 홈데코레이터</div>
+              <div class="compat-label">💞 환상의 궁합</div>
+              <div class="compat-name" id="result-compat-perfect"></div>
+              <div class="compat-desc" id="result-compat-perfect-desc"></div>
             </div>
             <div class="compat-box worst">
-              <div class="compat-label">마찰 가능성 NPC</div>
-              <div class="compat-name" id="result-compat-worst">묵묵한 완벽주의 가이드</div>
+              <div class="compat-label">💥 환장의 궁합</div>
+              <div class="compat-name" id="result-compat-worst"></div>
+              <div class="compat-desc" id="result-compat-worst-desc"></div>
             </div>
+          </div>
+
+          <!-- 유형별 점수 분포 (통합 그래프) -->
+          <div class="stats-section">
+            <h4 class="section-title">📊 유형별 점수 분포</h4>
+            <div class="radar-wrap" id="result-radar"></div>
           </div>
         </div>
 

@@ -169,7 +169,7 @@ const quizData = [
     typeNum: 2,
     letter: 'A',
     systemMessage: "[모닥불] \"좋아, 이제 본격적으로 네 마음을 들여다볼게.\\n솔직하게 골라줘!\"",
-    title: "STEP 1. 마음의 조각 A",
+    title: "STEP 1 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["나는 친구들이 나에게 의지할 때 기분이 좋다.","나는 타인의 호감을 얻기 위해 노력한다."]
   },
@@ -178,7 +178,7 @@ const quizData = [
     typeNum: 3,
     letter: 'B',
     systemMessage: "[모닥불] \"잘하고 있어. 다음 질문이야.\"",
-    title: "STEP 2. 마음의 조각 B",
+    title: "STEP 2 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["성공만이 애정을 획득할 수 있다고 믿는다.","과정보다 결과를 중시한다."]
   },
@@ -187,7 +187,7 @@ const quizData = [
     typeNum: 4,
     letter: 'C',
     systemMessage: "[모닥불] \"음... 흥미로운데? 계속 가보자.\"",
-    title: "STEP 3. 마음의 조각 C",
+    title: "STEP 3 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["다른 사람들과는 다른 독특한 감정을 가지고 있다.","이방인처럼 느낄 때가 많다."]
   },
@@ -196,7 +196,7 @@ const quizData = [
     typeNum: 5,
     letter: 'D',
     systemMessage: "[모닥불] \"벌써 절반 가까이 왔어!\"",
-    title: "STEP 4. 마음의 조각 D",
+    title: "STEP 4 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["나의 관심사는 나를 둘러싼 세계를 이해하는 것이다.","나는 시간이나 돈을 아끼는 경향이 있다."]
   },
@@ -205,7 +205,7 @@ const quizData = [
     typeNum: 6,
     letter: 'E',
     systemMessage: "[모닥불] \"네 NPC의 윤곽이 조금씩 보이기 시작해.\"",
-    title: "STEP 5. 마음의 조각 E",
+    title: "STEP 5 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["나는 모든 일에서 안정을 중요하게 생각한다.","나는 명확한 지침이 있을 때 일의 능률이 오른다."]
   },
@@ -214,7 +214,7 @@ const quizData = [
     typeNum: 7,
     letter: 'F',
     systemMessage: "[모닥불] \"조금만 더 힘내!\"",
-    title: "STEP 6. 마음의 조각 F",
+    title: "STEP 6 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["나는 여러 가지 일들을 즐기며 새로운 경험을 갈망한다.","나는 한 가지 일에 정착하기가 어렵다."]
   },
@@ -223,7 +223,7 @@ const quizData = [
     typeNum: 8,
     letter: 'G',
     systemMessage: "[모닥불] \"거의 다 왔어.\"",
-    title: "STEP 7. 마음의 조각 G",
+    title: "STEP 7 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["나는 늘 강해야 된다고 생각한다.","나는 다른 사람들이 말하기 어려워하는 것을 이야기한다."]
   },
@@ -232,7 +232,7 @@ const quizData = [
     typeNum: 9,
     letter: 'H',
     systemMessage: "[모닥불] \"마지막 직전이야!\"",
-    title: "STEP 8. 마음의 조각 H",
+    title: "STEP 8 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["나는 안전한 해결책을 원하고 되도록 갈등을 피한다.","나는 감정의 동요가 많지 않은 원만한 사람이다."]
   },
@@ -241,7 +241,7 @@ const quizData = [
     typeNum: 1,
     letter: 'I',
     systemMessage: "[모닥불] \"마지막 질문이야!\"",
-    title: "STEP 9. 마음의 조각 I",
+    title: "STEP 9 / 9",
     question: "다음 문장이 나와 얼마나 비슷한가요?",
     statements: ["나의 행동은 원칙에 기초를 둔다.","나는 완벽을 위해 끝까지 참고 노력한다."]
   }
@@ -282,6 +282,247 @@ const enneaTypes = {
 // Result images (place files at assets/types/type{N}.png)
 function getTypeImage(n) {
   return `/assets/types/type${n}.png`;
+}
+
+// --- Per-type result details (narrative, strengths, weaknesses, tips, compatibility) ---
+const enneaDetail = {
+  "1": {
+    "story": "마을 광장의 시계탑이 1분이라도 어긋나면 가장 먼저 사다리를 들고 올라가는 NPC입니다. 마법사의 장난으로 엉망이 된 마을에서도 '그래도 옳은 방식이 있다'고 믿으며 묵묵히 질서를 되찾아 갑니다. 스스로에게 가장 엄격하지만, 그만큼 마을 사람들이 믿고 기대는 든든한 기준점입니다.",
+    "pros": [
+      "원칙이 분명하고 약속을 끝까지 지킨다",
+      "책임감이 강해 맡은 일을 완성도 있게 해낸다",
+      "정직하고 공정해서 주변의 신뢰를 얻는다"
+    ],
+    "cons": [
+      "스스로와 타인에게 지나치게 엄격할 수 있다",
+      "'옳은 방식'만 고집해 융통성이 부족해진다",
+      "실수에 대한 자책과 분노를 속으로 쌓아둔다"
+    ],
+    "overcome": [
+      "'충분히 좋다'는 기준을 정해두고, 80%에서 멈추는 연습을 해보세요.",
+      "하루에 한 가지는 '규칙 없이' 즐기는 시간을 만들어 보세요.",
+      "다른 사람의 방식도 '틀린 것'이 아니라 '다른 것'이라고 한 번 더 생각해 보세요."
+    ],
+    "perfect": 2,
+    "perfectDesc": "따뜻한 공감으로 굳은 마음을 풀어주고, 원칙을 함께 지켜주는 든든한 파트너예요.",
+    "worst": 7,
+    "worstDesc": "즉흥적이고 자유로운 태도가 규칙과 약속을 중요하게 여기는 당신의 인내심을 시험해요."
+  },
+  "2": {
+    "story": "마을 사람들의 표정만 보고도 오늘의 기분을 알아채는 NPC입니다. 아픈 이웃에게 수프를 끓여 가고, 길 잃은 여행자에게 먼저 손을 내밉니다. 누군가 의지해 올 때 가장 빛나지만, 정작 자신의 마음은 마을 가장 뒷줄에 세워두곤 합니다.",
+    "pros": [
+      "공감 능력이 뛰어나 사람들이 편하게 마음을 연다",
+      "따뜻하고 헌신적이어서 곁에 있으면 든든하다",
+      "상대가 필요한 것을 먼저 알아차린다"
+    ],
+    "cons": [
+      "거절을 못해 스스로를 소진시키기 쉽다",
+      "도움을 준 뒤 인정받지 못하면 서운함을 크게 느낀다",
+      "타인의 호감에 따라 기분이 흔들린다"
+    ],
+    "overcome": [
+      "도움을 주기 전에 '내가 정말 원하는 일인가?'를 한 번 물어보세요.",
+      "하루에 한 번, 나를 위한 작은 선물을 해보세요.",
+      "'아니오'라고 말해도 관계가 끊기지 않는다는 걸 작은 일부터 확인해 보세요."
+    ],
+    "perfect": 8,
+    "perfectDesc": "당신의 헌신을 알아봐 주고, 든든하게 지켜주는 힘이 있어요.",
+    "worst": 5,
+    "worstDesc": "거리를 두는 태도가 '나를 밀어내나?' 하는 서운함으로 다가올 수 있어요."
+  },
+  "3": {
+    "story": "마을 축제의 우승 트로피를 가장 먼저 노리는 NPC입니다. 목표가 정해지면 계획을 세우고 누구보다 빠르게 달려가 결과로 증명해 냅니다. 반짝이는 성공 뒤에는 '성과가 없어도 나는 사랑받을 수 있을까?'라는 작은 물음이 숨어 있습니다.",
+    "pros": [
+      "목표 설정력과 추진력이 뛰어나다",
+      "효율적이고 적응력이 좋아 어디서든 빛난다",
+      "주변을 동기부여하는 에너지가 있다"
+    ],
+    "cons": [
+      "결과와 평가에 지나치게 얽매일 수 있다",
+      "쉬는 것에 죄책감을 느껴 번아웃이 오기 쉽다",
+      "진짜 감정보다 보여지는 모습을 우선할 때가 있다"
+    ],
+    "overcome": [
+      "성과와 상관없이 즐거웠던 일을 하루에 하나씩 적어보세요.",
+      "'오늘은 아무것도 증명하지 않는 날'을 정해 쉬어 보세요.",
+      "가까운 사람에게 완벽하지 않은 모습을 조금씩 보여주세요."
+    ],
+    "perfect": 6,
+    "perfectDesc": "성과 뒤의 불안을 알아주고, 흔들림 없이 곁을 지켜주는 신뢰의 파트너예요.",
+    "worst": 4,
+    "worstDesc": "과정과 감정의 깊이를 원하는 상대와 결과 중심인 당신이 엇갈리기 쉬워요."
+  },
+  "4": {
+    "story": "마을 언덕에서 홀로 노을을 바라보며 시를 쓰는 NPC입니다. 다른 사람들과는 다른 결의 감정을 지녔다고 느끼고, 때로는 이방인처럼 외롭지만 그 섬세함이 마을에 깊은 울림을 남깁니다. 평범함 속에서도 자신만의 의미를 찾아내는 이야기꾼입니다.",
+    "pros": [
+      "감수성이 풍부하고 표현력이 뛰어나다",
+      "진정성을 중요하게 여겨 깊은 관계를 맺는다",
+      "독창적인 시선으로 새로운 아름다움을 발견한다"
+    ],
+    "cons": [
+      "감정에 깊이 빠져 기분 기복이 커질 수 있다",
+      "남과 비교하며 '나에게는 무언가 부족하다'고 느끼기 쉽다",
+      "평범한 일상을 지루하게 느낀다"
+    ],
+    "overcome": [
+      "감정을 글이나 그림으로 기록해 한 발짝 떨어져서 바라보세요.",
+      "내가 이미 가진 것 세 가지를 매일 적어보세요.",
+      "기분이 가라앉을 땐 산책 같은 가벼운 루틴으로 몸을 먼저 움직여 보세요."
+    ],
+    "perfect": 5,
+    "perfectDesc": "깊은 내면의 세계를 존중해 주고, 혼자만의 시간도 이해해 줘요.",
+    "worst": 3,
+    "worstDesc": "성과와 이미지를 앞세우는 모습이 진정성 없이 느껴져 마음이 멀어질 수 있어요."
+  },
+  "5": {
+    "story": "마을 도서관 가장 안쪽 책상에서 사라진 마법의 조각을 연구하는 NPC입니다. 세상을 이해하기 위해 한 발짝 물러서 관찰하고, 아끼는 시간과 에너지를 꼭 필요한 곳에만 씁니다. 말수는 적지만 마을의 비밀을 가장 많이 알고 있는 지식의 수집가입니다.",
+    "pros": [
+      "분석력과 집중력이 뛰어나다",
+      "차분하고 객관적이어서 위기에도 흔들리지 않는다",
+      "혼자서도 깊이 몰입해 전문성을 쌓는다"
+    ],
+    "cons": [
+      "감정 표현이 적어 거리감 있어 보일 수 있다",
+      "준비가 될 때까지 행동을 미루는 경향이 있다",
+      "에너지가 소진되면 사람들과 단절되기 쉽다"
+    ],
+    "overcome": [
+      "아는 것을 작은 대화나 글로 먼저 나눠보세요.",
+      "완벽히 준비되지 않아도 '일단 해보기'를 하나 정해 실천해 보세요.",
+      "내 감정을 한 단어로라도 소리 내어 말해 보세요."
+    ],
+    "perfect": 4,
+    "perfectDesc": "말하지 않아도 마음의 깊이를 알아봐 주고, 서로의 공간을 존중해요.",
+    "worst": 2,
+    "worstDesc": "적극적으로 다가오는 감정 표현이 부담스럽게 느껴질 수 있어요."
+  },
+  "6": {
+    "story": "마을 입구의 성문을 매일 점검하는 NPC입니다. 만약의 상황을 미리 떠올리고 대비하는 덕분에 마을은 늘 안전하고, 명확한 지침이 있을 때 누구보다 성실하게 움직입니다. 신뢰하는 사람에게는 끝까지 의리를 지키는 마을의 든든한 수호자입니다.",
+    "pros": [
+      "책임감과 성실함이 뛰어나다",
+      "위험을 미리 살펴 대비하는 신중함이 있다",
+      "한번 믿은 사람에게 끝까지 의리를 지킨다"
+    ],
+    "cons": [
+      "불안한 상상으로 결정을 오래 미룰 수 있다",
+      "권위나 지침에 지나치게 의존하거나 반발한다",
+      "타인의 의도를 의심해 스스로 지칠 때가 있다"
+    ],
+    "overcome": [
+      "걱정을 적어두고 '실제로 일어날 확률'을 따져보세요.",
+      "내 판단이 옳았던 경험을 떠올리며 스스로를 믿는 연습을 해보세요.",
+      "신뢰할 수 있는 한두 사람과 고민을 나누는 습관을 가져보세요."
+    ],
+    "perfect": 9,
+    "perfectDesc": "차분하고 편안한 분위기로 불안을 가라앉혀 주는 안식처 같은 존재예요.",
+    "worst": 7,
+    "worstDesc": "계획 없이 움직이는 즉흥성이 당신의 불안을 키울 수 있어요."
+  },
+  "7": {
+    "story": "마을 곳곳에서 새로운 모험과 축제를 찾아다니는 NPC입니다. 한곳에 오래 머무르기는 어렵지만, 가는 곳마다 웃음과 설렘을 남기고 다닙니다. 반짝이는 웃음 뒤에는 지루함과 고통을 피하고 싶은 마음이 조용히 숨어 있습니다.",
+    "pros": [
+      "긍정적이고 에너지가 넘쳐 분위기를 밝힌다",
+      "호기심이 많아 아이디어와 선택지가 풍부하다",
+      "위기에서도 가능성을 먼저 보는 낙관성이 있다"
+    ],
+    "cons": [
+      "싫증을 빨리 내서 시작만 하고 마무리가 약할 수 있다",
+      "불편한 감정과 문제를 회피하기 쉽다",
+      "한 번에 너무 많은 일을 벌여 산만해진다"
+    ],
+    "overcome": [
+      "하나를 끝까지 해보는 '완주 목표'를 작게라도 정해 보세요.",
+      "불편한 감정이 올라올 때 도망가지 말고 3분만 머물러 보세요.",
+      "새로운 일을 벌이기 전에 지금 하고 있는 일부터 정리해 보세요."
+    ],
+    "perfect": 5,
+    "perfectDesc": "깊이 있는 이야기로 호기심을 채워주고, 들뜬 마음을 차분히 받아줘요.",
+    "worst": 6,
+    "worstDesc": "자꾸 확인하고 걱정하는 모습이 자유로움을 구속하는 것처럼 느껴져요."
+  },
+  "8": {
+    "story": "마을의 가장 위험한 길목에 가장 먼저 나서는 NPC입니다. 약해 보이는 순간을 허락하지 않고 늘 강해야 한다고 믿으며, 모두가 말하기 어려워하는 진실도 거침없이 꺼냅니다. 거친 겉모습 아래에는 소중한 사람을 반드시 지키겠다는 따뜻한 마음이 있습니다.",
+    "pros": [
+      "결단력과 추진력이 강하고 위기에 앞장선다",
+      "솔직하고 정의로워 신뢰를 준다",
+      "약한 사람을 보호하는 든든한 리더십이 있다"
+    ],
+    "cons": [
+      "강한 표현으로 의도치 않게 상처를 줄 수 있다",
+      "약함을 드러내지 못해 혼자 짊어지기 쉽다",
+      "통제하려는 태도가 갈등을 키울 수 있다"
+    ],
+    "overcome": [
+      "말하기 전에 '지금 이 표현이 꼭 필요한가?'를 한 번 점검해 보세요.",
+      "믿을 수 있는 사람에게 힘든 점을 한 가지씩 털어놓아 보세요.",
+      "결정을 내리기 전에 다른 사람의 의견을 끝까지 들어보세요."
+    ],
+    "perfect": 2,
+    "perfectDesc": "당신의 강한 면 뒤에 있는 여린 마음까지 따뜻하게 감싸줘요.",
+    "worst": 1,
+    "worstDesc": "서로 '내가 옳다'는 기준이 강해 정면으로 부딪히기 쉬워요."
+  },
+  "9": {
+    "story": "마을 분수대 옆 벤치에서 모두의 이야기를 들어주는 NPC입니다. 갈등이 생기면 슬며시 분위기를 풀어주고, 어떤 상황에서도 마음의 평온을 지켜냅니다. 때로는 내 의견을 뒤로 미루다 무엇을 원하는지 잊기도 하지만, 곁에 있으면 누구나 편안해지는 마을의 쉼터입니다.",
+    "pros": [
+      "포용력이 크고 누구와도 편안하게 어울린다",
+      "갈등을 중재하고 조화를 이끌어낸다",
+      "감정이 안정적이어서 곁에 있으면 평온하다"
+    ],
+    "cons": [
+      "갈등이 싫어 내 의견을 숨기고 미룰 수 있다",
+      "결정을 미루거나 현실에 안주하려는 경향이 있다",
+      "화가 나도 표현하지 않다가 한꺼번에 쌓일 수 있다"
+    ],
+    "overcome": [
+      "메뉴나 장소 같은 작은 선택부터 내 의견을 먼저 말해 보세요.",
+      "'나는 무엇을 원하지?'를 하루 한 번 스스로에게 물어보세요.",
+      "불편한 감정이 쌓이기 전에 짧게라도 그때그때 표현해 보세요."
+    ],
+    "perfect": 6,
+    "perfectDesc": "한결같이 믿음직한 태도로 마음의 안정을 주고, 천천히 함께 걸어가 줘요.",
+    "worst": 3,
+    "worstDesc": "빠른 속도와 성과 압박이 당신의 페이스를 흔들어 놓을 수 있어요."
+  }
+};
+
+// Preload hero sprites for the quiz stage
+['hero_front', 'hero_side'].forEach(n => { const im = new Image(); im.src = `assets/${n}.png`; });
+
+// Radar chart (single combined graph of the 9 type scores)
+function renderRadar(container, scores, topType) {
+  const W = 400, H = 340, cx = 200, cy = 170, R = 105, N = 9;
+  const pt = (i, r) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  };
+  const poly = (r) => Array.from({ length: N }, (_, i) => pt(i, r).map(v => v.toFixed(1)).join(',')).join(' ');
+  const typeOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="radar-svg" role="img" aria-label="유형별 점수 레이더 차트">`;
+  [2, 4, 6, 8, 10].forEach(lv => {
+    svg += `<polygon points="${poly((lv / 10) * R)}" class="radar-grid"/>`;
+  });
+  typeOrder.forEach((_, i) => {
+    const [x, y] = pt(i, R);
+    svg += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="radar-axis"/>`;
+  });
+  const dataPts = typeOrder.map((t, i) => pt(i, (scores[t] / 10) * R).map(v => v.toFixed(1)).join(',')).join(' ');
+  svg += `<g class="radar-data"><polygon points="${dataPts}" class="radar-area"/>`;
+  typeOrder.forEach((t, i) => {
+    const [x, y] = pt(i, (scores[t] / 10) * R);
+    svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${t === topType ? 5 : 3.5}" class="radar-dot${t === topType ? ' top' : ''}"/>`;
+  });
+  svg += `</g>`;
+  typeOrder.forEach((t, i) => {
+    const [lx, ly] = pt(i, R + 24);
+    const c = Math.cos(-Math.PI / 2 + (i * 2 * Math.PI) / N);
+    const anchor = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle';
+    svg += `<text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}" class="radar-label${t === topType ? ' top' : ''}">${t}번 ${enneaTypes[t].name}</text>`;
+    svg += `<text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="${anchor}" class="radar-score${t === topType ? ' top' : ''}">${scores[t]}점</text>`;
+  });
+  svg += `</svg>`;
+  container.innerHTML = svg;
 }
 
 // --- App State ---
@@ -546,6 +787,12 @@ introSystemBox.addEventListener('click', () => {
   }
 });
 
+// Convert quiz progress (0-100) into a left% that keeps the whole hero inside the stage
+function stageLeftPct(progress) {
+  const stage = document.getElementById('quiz-stage');
+  const half = stage && stage.clientWidth ? ((gameCharacter.offsetWidth / 2) / stage.clientWidth) * 100 + 1 : 20;
+  return `${half + (100 - 2 * half) * (progress / 100)}%`;
+}
 function startQuiz() {
   screenIntro.classList.remove('active');
   
@@ -555,7 +802,7 @@ function startQuiz() {
     // Move character to the top-half stage
     gameCharacter.style.display = 'block';
     document.getElementById('quiz-stage').appendChild(gameCharacter);
-    gameCharacter.style.left = '15%';
+    gameCharacter.style.left = stageLeftPct(0);
     gameCharacter.style.transform = 'translateX(-50%)';
     
     loadQuestion(0);
@@ -595,13 +842,14 @@ function loadQuestion(index) {
   // Move character
   if (gameCharacter) {
     gameCharacter.classList.add('walking');
-    gameCharacter.style.left = `${15 + percentage * 0.7}%`;
+    gameCharacter.style.left = stageLeftPct(percentage);
     setTimeout(() => {
       gameCharacter.classList.remove('walking');
     }, 600);
   }
 
   quizCard.style.display = 'none';
+  screenQuiz.classList.remove('asking');
   dialogNextIndicator.style.display = 'none';
   currentStepState = 'typing';
   
@@ -674,6 +922,7 @@ quizSystemBox.addEventListener('click', () => {
         });
         
         quizCard.style.display = 'block';
+        screenQuiz.classList.add('asking');
       }
     }
   } else {
@@ -766,6 +1015,7 @@ quizSystemBox.addEventListener('click', () => {
       }
       
       quizCard.style.display = 'block';
+        screenQuiz.classList.add('asking');
     }
   }
 });
@@ -876,6 +1126,8 @@ btnNext.addEventListener('click', () => {
     
     // Add Celebration overlay temporarily
     quizSystemText.textContent = "[모닥불] \"수고했어! NPC 생성 완료!\"";
+    quizCard.style.display = 'none';
+    screenQuiz.classList.remove('asking');
     quizSystemBox.style.display = 'block';
     
     setTimeout(() => {
@@ -907,25 +1159,24 @@ function showResults() {
   resultTagline.textContent = details.tagline;
   resultDescription.textContent = details.description;
 
-  // Hide legacy sections not used by the enneagram result
-  document.querySelectorAll('.meta-section, .compatibility-section').forEach(el => el.style.display = 'none');
+  // Narrative, strengths/weaknesses, tips, compatibility
+  const dt = enneaDetail[dominantType];
+  resultDescription.textContent = dt.story;
+  const fillList = (id, items) => {
+    const ul = document.getElementById(id);
+    ul.innerHTML = '';
+    items.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  };
+  fillList('result-pros', dt.pros);
+  fillList('result-cons', dt.cons);
+  fillList('result-overcome', dt.overcome);
+  resultCompatPerfect.textContent = `${dt.perfect}번 ${enneaTypes[dt.perfect].name}`;
+  document.getElementById('result-compat-perfect-desc').textContent = dt.perfectDesc;
+  resultCompatWorst.textContent = `${dt.worst}번 ${enneaTypes[dt.worst].name}`;
+  document.getElementById('result-compat-worst-desc').textContent = dt.worstDesc;
 
-  // 9-type score bars (max 10 points per type)
-  const statsSection = document.querySelector('.stats-section');
-  statsSection.querySelector('.section-title').textContent = '유형별 점수';
-  const barsWrap = statsSection.querySelector('.stat-bars');
-  barsWrap.innerHTML = '';
-  [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(n => {
-    const row = document.createElement('div');
-    row.className = 'ennea-bar-row' + (n === dominantType ? ' top' : '');
-    row.innerHTML = `<span>${n}번 ${enneaTypes[n].name}</span>
-      <div class="ennea-bar-track"><div class="ennea-bar-fill"></div></div>
-      <span class="ennea-bar-val">${userScores[n]}</span>`;
-    barsWrap.appendChild(row);
-    setTimeout(() => {
-      row.querySelector('.ennea-bar-fill').style.width = `${(userScores[n] / 10) * 100}%`;
-    }, 700);
-  });
+  // Combined radar chart of all 9 scores
+  renderRadar(document.getElementById('result-radar'), userScores, dominantType);
 
   // Result image (falls back to badge if the image file is missing)
   const previewContainer = document.getElementById('result-character-preview');
@@ -1004,7 +1255,8 @@ btnSubmit.addEventListener('click', async () => {
     const npcType = npcTypeEl ? npcTypeEl.textContent : 'Unknown';
     const itemsStr = equippedItems.filter(i => i).join(', ');
 
-    const answersStr = userChoices.filter(c => c).join('\n');
+    const scoreSummary = '[점수] ' + [1,2,3,4,5,6,7,8,9].map(n => `${n}번:${userScores[n]}`).join(', ');
+    const answersStr = userChoices.filter(c => c).join('\n') + '\n' + scoreSummary;
     const isBeta = !!document.getElementById('screen-form');
     let payload;
     const nowTimestamp = new Date().toISOString(); // Current date and time in ISO format
