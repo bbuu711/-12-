@@ -632,158 +632,57 @@ initParticles();
 
 // --- Main Quiz Flow Control ---
 
-// Intro System Box Click:
-// First click plays typing fast-forward. If typing is done, clicks start the quiz.
-let introText = introSystemText.textContent.trim();
+// --- Post-START story: each entry is shown as its own status box ---
+const storyPages = [
+  "평화로운 마을에 살던 주인공. 어느 날, 알 수 없는 이유로 모든 것이 엇갈려버린 '미스터리 마을'에 떨어지게 되었습니다.",
+  "집으로 돌아가기 위해서는 주민을 치유하고 흩어진 '조각'을 모아야 합니다.",
+  "과연 주인공은 집으로 돌아갈 수 있을까요?"
+];
+const introClickPrompt = document.getElementById('intro-click-prompt');
+let storyIndex = 0;
 let introTypingDone = false;
+let introStarted = false;
 
-// Trigger character walk on initial page load
-function playIntroSequence() {
+function storyPageDone() {
+  introTypingDone = true;
+  introClickPrompt.style.visibility = 'visible';
+}
+
+function typeStoryPage(i) {
   introTypingDone = false;
-  
-  // Darken background immediately
-  const introScreen = document.getElementById('screen-intro');
-  introScreen.classList.add('darkened');
-  
-  // Hide start button immediately
+  introClickPrompt.style.visibility = 'hidden';
+  introSystemText.classList.remove('story-fade');
+  void introSystemText.offsetWidth; // restart the fade-in for every new box
+  introSystemText.classList.add('story-fade');
+  typeText(introSystemText, storyPages[i], storyPageDone);
+}
+
+function playIntroSequence() {
+  if (introStarted) return;
+  introStarted = true;
+  document.getElementById('screen-intro').classList.add('darkened');
   btnStart.style.display = 'none';
-  
-  // Hide Aria character if present
   const introChar = document.getElementById('intro-character');
   if (introChar) introChar.style.display = 'none';
-  
-  // Show intro system notice box immediately
   introSystemBox.style.display = 'block';
   introSystemBox.style.opacity = '1';
   introSystemBox.style.transform = 'translateY(0)';
-  
-  // Start typing the bonfire text
-  typeText(introSystemText, introText, () => {
-    introTypingDone = true;
-  });
+  storyIndex = 0;
+  typeStoryPage(0);
 }
-
-// --------------------------------------------------
-// Story Sequence Logic
-// --------------------------------------------------
-const screenStory = document.getElementById('screen-story');
-const screenForm = document.getElementById('screen-form');
-const storySystemBox = document.getElementById('story-system-box');
-const storySystemText = document.getElementById('story-system-text');
-const storyNextIndicator = document.getElementById('story-next-indicator');
-const btnToIntro = document.getElementById('btn-to-intro');
-
-const betaName = document.getElementById('beta-name');
-const betaContact = document.getElementById('beta-contact');
-const betaAge = document.getElementById('beta-age');
-const betaJob = document.getElementById('beta-job');
-const betaAgree = document.getElementById('beta-agree');
-
-const storyPages = [
-  "평화로운 마을에 살던 주인공. 어느 날, 알 수 없는 이유로 모든 것이 엇갈려버린 '미스터리 마을'에 떨어지게 되었습니다.",
-  "집으로 돌아가기 위해서는 흩어진 '조각'을 모두 모아야 합니다.",
-  "미스터리 마을의 주민들을 치유하면서 점점 마을의 비밀에 다다르게 되는데..."
-];
-const finalStoryLine = "<br><br><span id='final-story-line'></span>";
-
-let currentStoryIndex = 0;
-let isStoryTypingDone = false;
-let storyTimer = null;
-
-function loadStoryPage(index) {
-  isStoryTypingDone = false;
-  storyNextIndicator.style.display = 'none';
-  const text = storyPages[index];
-  
-  typeText(storySystemText, text, () => {
-    if (index === 2) {
-      storyTimer = setTimeout(() => {
-        storySystemText.innerHTML += "<br><br><span id='final-story-line'></span>";
-        const finalEl = document.getElementById('final-story-line');
-        typeText(finalEl, "과연 주인공은 집으로 돌아갈 수 있을까요?", () => {
-          isStoryTypingDone = true;
-          storyNextIndicator.style.display = 'block';
-        });
-      }, 1200); // 1.2s pause
-    } else {
-      isStoryTypingDone = true;
-      storyNextIndicator.style.display = 'block';
-    }
-  });
-}
-
-setTimeout(() => {
-  if (document.getElementById('screen-story')) {
-    loadStoryPage(currentStoryIndex);
-  }
-}, 500);
-
-if (storySystemBox) {
-  storySystemBox.addEventListener('click', () => {
-    if (isTyping || (currentStoryIndex === 2 && !isStoryTypingDone)) {
-      clearTimeout(storyTimer);
-      skipTyping(storySystemText, storyPages[currentStoryIndex], () => {
-        if (currentStoryIndex === 2) {
-          storySystemText.innerHTML = storyPages[currentStoryIndex] + "<br><br>과연 주인공은 집으로 돌아갈 수 있을까요?";
-        }
-        isStoryTypingDone = true;
-        storyNextIndicator.style.display = 'block';
-      });
-    } else if (isStoryTypingDone) {
-      currentStoryIndex++;
-      if (currentStoryIndex < storyPages.length) {
-        loadStoryPage(currentStoryIndex);
-      } else {
-        sound.playClick();
-        screenStory.classList.remove('active');
-        const hasForm = document.getElementById('screen-form');
-        if (hasForm) {
-          screenForm.classList.add('active');
-        } else {
-          // Standard Version: Go straight to the start door screen
-          screenIntro.classList.add('active');
-        }
-      }
-    }
-  });
-}
-
-function checkFormValidity() {
-  if (betaName && betaAge && betaJob && betaContact && betaAgree) {
-    if (betaName.value.trim() !== '' && betaAge.value.trim() !== '' && betaJob.value.trim() !== '' && betaContact.value.trim() !== '' && betaAgree.checked) {
-      btnToIntro.disabled = false;
-      btnToIntro.classList.remove('btn-disabled');
-    } else {
-      btnToIntro.disabled = true;
-      btnToIntro.classList.add('btn-disabled');
-    }
-  }
-}
-
-if (betaName) {
-  betaName.addEventListener('input', checkFormValidity);
-  betaContact.addEventListener('input', checkFormValidity);
-  betaAge.addEventListener('input', checkFormValidity);
-  betaJob.addEventListener('input', checkFormValidity);
-  betaAgree.addEventListener('change', checkFormValidity);
-  
-  btnToIntro.addEventListener('click', () => {
-    if (btnToIntro.disabled) return;
-    sound.playClick();
-    screenForm.classList.remove('active');
-    screenIntro.classList.add('active');
-    // playIntroSequence();
-  });
-}
-
 
 introSystemBox.addEventListener('click', () => {
   if (isTyping) {
-    skipTyping(introSystemText, introText, () => {
-      introTypingDone = true;
-    });
+    skipTyping(introSystemText, storyPages[storyIndex], storyPageDone);
   } else if (introTypingDone) {
-    startQuiz(); // Go to quiz after intro text is acknowledged
+    sound.playClick();
+    if (storyIndex < storyPages.length - 1) {
+      storyIndex++;
+      typeStoryPage(storyIndex);
+    } else {
+      introTypingDone = false;
+      startQuiz();
+    }
   }
 });
 
@@ -861,17 +760,10 @@ function startQuiz() {
   }, 400);
 }
 
-// Load Question step
-let currentStepState = 'typing'; // typing -> waiting_click -> question
+// Load Question step (no status-box dialog between questions: the card shows right away)
 let selectedOptions = []; // Array to store multiple selections
 
 function loadQuestion(index) {
-  // Handle pink theme class for pre-gender intro messages
-  if (index === 0) {
-    quizSystemBox.classList.add('pink-system');
-  } else {
-    quizSystemBox.classList.remove('pink-system');
-  }
   currentQuestionIndex = index;
   selectedOptions = [];
   btnNext.disabled = true;
@@ -897,177 +789,76 @@ function loadQuestion(index) {
     heroWalkTo(stageLeftPct(percentage), entering ? 1600 : 900);
   }
 
-  quizCard.style.display = 'none';
-  screenQuiz.classList.remove('asking');
-  dialogNextIndicator.style.display = 'none';
-  currentStepState = 'typing';
-  
-  if (index === 0) {
-    introMsgIndex = 0;
-    const introMessages = [
-      "[모닥불] \"이제부터 당신의 틈으로 들어가봅시다!\"",
-      "[모닥불] \"당신은 어떤 NPC일까요?\"",
-      "[모닥불] \"마을로 들어가기 전에, 네 영혼의 성별을 먼저 선택할게.\""
-    ];
-    typeText(quizSystemText, introMessages[0], () => {
-      currentStepState = 'waiting_click';
-      dialogNextIndicator.style.display = 'block';
-    });
-  } else {
-    typeText(quizSystemText, qData.systemMessage, () => {
-      currentStepState = 'waiting_click';
-      dialogNextIndicator.style.display = 'block';
-    });
-  }
+  renderQuestionCard(qData);
 }
 
-quizSystemBox.addEventListener('click', () => {
-  const qData = quizData[currentQuestionIndex];
-  
-  if (currentQuestionIndex === 0) {
-    const introMessages = [
-      "[모닥불] \"이제부터 당신의 틈으로 들어가봅시다!\"",
-      "[모닥불] \"당신은 어떤 NPC일까요?\"",
-      "[모닥불] \"마을로 들어가기 전에, 네 영혼의 성별을 먼저 선택할게.\""
-    ];
-    if (currentStepState === 'typing') {
-      skipTyping(quizSystemText, introMessages[introMsgIndex], () => {
-        currentStepState = 'waiting_click';
-        dialogNextIndicator.style.display = 'block';
-      });
-    } else if (currentStepState === 'waiting_click') {
-      sound.playClick();
-      if (introMsgIndex < introMessages.length - 1) {
-        introMsgIndex++;
-        currentStepState = 'typing';
-        dialogNextIndicator.style.display = 'none';
-        
-        // Revert to yellow when loading the third message (index 2)
-        if (introMsgIndex === 2) {
-          quizSystemBox.classList.remove('pink-system');
-        }
-        
-        typeText(quizSystemText, introMessages[introMsgIndex], () => {
-          currentStepState = 'waiting_click';
-          dialogNextIndicator.style.display = 'block';
-        });
-      } else {
-        currentStepState = 'question';
-        dialogNextIndicator.style.display = 'none';
-        
-        let formattedQ = qData.question.replace(/\*\*(.*?)\*\*/g, '<span style="color:#ff6b6b;font-weight:bold;">$1</span>');
-        questionTitle.innerHTML = `<span style="color:#aaa; font-size:14px;">${qData.title}</span><br><br>${formattedQ}`;
-        optionsList.innerHTML = '';
-        
-        qData.options.forEach((opt, idx) => {
-          const optionEl = document.createElement('div');
-          optionEl.className = 'option-item';
-          optionEl.innerHTML = `
-            <div class="option-radio"><div class="option-radio-dot"></div></div>
-            <div class="option-text">${opt.text}</div>
-          `;
-          optionEl.addEventListener('click', () => selectOption(idx, qData.type));
-          optionsList.appendChild(optionEl);
-        });
-        
-        quizCard.style.display = 'block';
-        screenQuiz.classList.add('asking');
-      }
-    }
-  } else {
-    if (currentStepState === 'typing') {
-      skipTyping(quizSystemText, qData.systemMessage, () => {
-        currentStepState = 'waiting_click';
-        dialogNextIndicator.style.display = 'block';
-      });
-    } else if (currentStepState === 'waiting_click') {
-      sound.playClick();
-      currentStepState = 'question';
-      dialogNextIndicator.style.display = 'none';
-      
-      // Convert bold to span if any and interpolate previous choice if needed
-      let rawQuestion = qData.question;
-      if (rawQuestion.includes('{prev_choice}')) {
-        const prevChoice = userChoices[currentQuestionIndex - 1] || '';
-        rawQuestion = rawQuestion.replace('{prev_choice}', prevChoice);
-      }
-      let formattedQ = rawQuestion.replace(/\*\*(.*?)\*\*/g, '<span style="color:#ff6b6b;font-weight:bold;">$1</span>');
-      
-      questionTitle.innerHTML = `<span style="color:#aaa; font-size:14px;">${qData.title}</span><br><br>${formattedQ}`;
-      optionsList.innerHTML = '';
-      
-      if (qData.type === 'likert') {
-        likertAnswers = qData.statements.map(() => null);
-        qData.statements.forEach((stmt, sIdx) => {
-          const item = document.createElement('div');
-          item.className = 'likert-item';
-          item.innerHTML = `<div class="likert-text">${sIdx + 1}. ${stmt}</div><div class="likert-options"></div>`;
-          const optWrap = item.querySelector('.likert-options');
-          likertOptions.forEach((opt, oIdx) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'likert-btn';
-            b.id = `likert-${currentQuestionIndex}-${sIdx}-${oIdx}`;
-            b.textContent = opt.text;
-            b.addEventListener('click', () => {
-              sound.playClick();
-              likertAnswers[sIdx] = oIdx;
-              optWrap.querySelectorAll('.likert-btn').forEach((el, i) => el.classList.toggle('selected', i === oIdx));
-              const done = likertAnswers.every(a => a !== null);
-              btnNext.disabled = !done;
-              btnNext.className = done ? 'btn btn-primary' : 'btn btn-disabled';
-              selectedOptions = done ? likertAnswers.slice() : [];
-            });
-            optWrap.appendChild(b);
-          });
-          optionsList.appendChild(item);
-        });
-      } else if (qData.type === 'essay') {
-        optionsList.innerHTML = `
-          <div class="essay-container">
-            <textarea id="essay-input" placeholder="여기에 답변을 작성해주세요..."></textarea>
-          </div>
-        `;
-        const essayInput = document.getElementById('essay-input');
-        essayInput.addEventListener('input', () => {
-          const val = essayInput.value.trim();
-          if (val.length > 0) {
-            btnNext.disabled = false;
-            btnNext.classList.remove('btn-disabled');
-            selectedOptions = [val];
-          } else {
-            btnNext.disabled = true;
-            btnNext.classList.add('btn-disabled');
-            selectedOptions = [];
-          }
-        });
-      } else {
-        qData.options.forEach((opt, idx) => {
-          const optionEl = document.createElement('div');
-          optionEl.className = 'option-item';
-          
-          if (qData.type === 'multiple') {
-            optionEl.innerHTML = `
-              <div class="option-checkbox"></div>
-              <div class="option-text">${opt.text}</div>
-            `;
-          } else {
-            optionEl.innerHTML = `
-              <div class="option-radio"><div class="option-radio-dot"></div></div>
-              <div class="option-text">${opt.text}</div>
-            `;
-          }
-          
-          optionEl.addEventListener('click', () => selectOption(idx, qData.type));
-          optionsList.appendChild(optionEl);
-        });
-      }
-      
-      quizCard.style.display = 'block';
-        screenQuiz.classList.add('asking');
-    }
+function renderQuestionCard(qData) {
+  let rawQuestion = qData.question;
+  if (rawQuestion.includes('{prev_choice}')) {
+    const prevChoice = userChoices[currentQuestionIndex - 1] || '';
+    rawQuestion = rawQuestion.replace('{prev_choice}', prevChoice);
   }
-});
+  const formattedQ = rawQuestion.replace(/\*\*(.*?)\*\*/g, '<span style="color:#ff6b6b;font-weight:bold;">$1</span>');
+  questionTitle.innerHTML = `<span style="color:#aaa; font-size:14px;">${qData.title}</span><br><br>${formattedQ}`;
+  optionsList.innerHTML = '';
+  
+  if (qData.type === 'likert') {
+    likertAnswers = qData.statements.map(() => null);
+    qData.statements.forEach((stmt, sIdx) => {
+      const item = document.createElement('div');
+      item.className = 'likert-item';
+      item.innerHTML = `<div class="likert-text">${sIdx + 1}. ${stmt}</div><div class="likert-options"></div>`;
+      const optWrap = item.querySelector('.likert-options');
+      likertOptions.forEach((opt, oIdx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'likert-btn';
+        b.id = `likert-${currentQuestionIndex}-${sIdx}-${oIdx}`;
+        b.textContent = opt.text;
+        b.addEventListener('click', () => {
+          sound.playClick();
+          likertAnswers[sIdx] = oIdx;
+          optWrap.querySelectorAll('.likert-btn').forEach((el, i) => el.classList.toggle('selected', i === oIdx));
+          const done = likertAnswers.every(a => a !== null);
+          btnNext.disabled = !done;
+          btnNext.className = done ? 'btn btn-primary' : 'btn btn-disabled';
+          selectedOptions = done ? likertAnswers.slice() : [];
+        });
+        optWrap.appendChild(b);
+      });
+      optionsList.appendChild(item);
+    });
+  } else if (qData.type === 'essay') {
+    optionsList.innerHTML = `
+      <div class="essay-container">
+        <textarea id="essay-input" placeholder="여기에 답변을 작성해주세요..."></textarea>
+      </div>
+    `;
+    const essayInput = document.getElementById('essay-input');
+    essayInput.addEventListener('input', () => {
+      const val = essayInput.value.trim();
+      btnNext.disabled = val.length === 0;
+      btnNext.className = val.length ? 'btn btn-primary' : 'btn btn-disabled';
+      selectedOptions = val.length ? [val] : [];
+    });
+  } else {
+    qData.options.forEach((opt, idx) => {
+      const optionEl = document.createElement('div');
+      optionEl.className = 'option-item';
+      optionEl.innerHTML = qData.type === 'multiple'
+        ? `<div class="option-checkbox"></div><div class="option-text">${opt.text}</div>`
+        : `<div class="option-radio"><div class="option-radio-dot"></div></div><div class="option-text">${opt.text}</div>`;
+      optionEl.addEventListener('click', () => selectOption(idx, qData.type));
+      optionsList.appendChild(optionEl);
+    });
+  }
+  
+  quizCard.style.display = 'block';
+  screenQuiz.classList.add('asking');
+  quizCard.classList.remove('card-swap');
+  void quizCard.offsetWidth; // replay the soft swap-in animation
+  quizCard.classList.add('card-swap');
+}
 
 function renderEquippedItems() {
   const container = document.getElementById('equipped-items');
@@ -1176,11 +967,8 @@ btnNext.addEventListener('click', () => {
       setTimeout(() => gameCharacter.classList.add('cheer'), 950);
     }
     
-    // Add Celebration overlay temporarily
-    quizSystemText.textContent = "[모닥불] \"수고했어! NPC 생성 완료!\"";
+    // No closing status box: hide the card and let the hero celebrate
     quizCard.style.display = 'none';
-    screenQuiz.classList.remove('asking');
-    quizSystemBox.style.display = 'block';
     
     setTimeout(() => {
         showResults();

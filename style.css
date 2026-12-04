@@ -1423,4 +1423,53 @@ body {
 }
 
 /* Fixed stage height so the hero never resizes (and gets clipped) between dialog and question phases */
-#screen-quiz .quiz-stage { flex: 0 0 auto !important; height: clamp(180px, calc(100% - 395px), 440px) !important; }
+#screen-quiz .quiz-stage { flex: 0 0 auto !important; height: clamp(170px, calc(100% - 440px), 400px) !important; }
+
+/* ===== v4 ===== */
+
+/* Story font (noonnu: KMU80 Sungkok Serif) - only the story body; [SYSTEM] tag and "Touch to Enter" keep their fonts */
+@font-face {
+  font-family: 'KMU80SungkokSerif';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101542@kmu80sungkokserif/kmu80sungkokserif/KMU80SungkokSerif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+#intro-system-text.story-text {
+  font-family: 'KMU80SungkokSerif', serif;
+  font-size: 1.22rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  word-break: keep-all;
+  min-height: 3.5em;
+}
+.story-fade { animation: storyFade 0.45s ease-out both; }
+@keyframes storyFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* No status box during the test */
+#screen-quiz .dialog-wrapper { display: none !important; }
+
+/* Test text +2pt */
+#screen-quiz .question-title { font-size: calc(1rem + 2pt); }
+#screen-quiz .question-title span { font-size: calc(12px + 2pt) !important; }
+#screen-quiz .likert-text { font-size: calc(0.95rem + 2pt); }
+#screen-quiz .likert-btn { font-size: calc(0.9rem + 2pt); }
+#screen-quiz .option-text { font-size: calc(1.15rem + 2pt); }
+
+/* Question card swaps in softly on every step */
+.quiz-card.card-swap { animation: cardSwap 0.35s ease-out both; }
+@keyframes cardSwap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Smaller hero + gentle idle motion while the user is answering */
+.quiz-stage .game-character {
+  height: 66% !important;
+  transform-origin: 50% 100%;
+}
+.quiz-stage .game-character:not(.walking):not(.cheer) {
+  animation: heroIdle 2.4s ease-in-out infinite !important;
+}
+@keyframes heroIdle {
+  0%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; }
+  25% { rotate: -1.2deg; }
+  50% { translate: 0 -4px; scale: 1 1.02; rotate: 0deg; }
+  75% { rotate: 1.2deg; }
+}

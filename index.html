@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+KR:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.0">
 </head>
 <body>
   <!-- Background Layers -->
@@ -26,19 +26,8 @@
     <div class="particles" id="particles"></div>
 
 
-    <!-- 0-A. Story Sequence Screen -->
-    <div id="screen-story" class="screen active">
-      <div class="dialog-wrapper">
-        <div class="system-box" id="story-system-box">
-          <div class="system-tag">[SYSTEM]</div>
-          <div class="system-text" id="story-system-text"></div>
-          <div class="next-indicator" id="story-next-indicator">▶ Touch to continue</div>
-        </div>
-      </div>
-    </div>
-
     <!-- 1. Intro Screen -->
-    <div id="screen-intro" class="screen">
+    <div id="screen-intro" class="screen active">
 
       <div class="card intro-card">
         <img class="game-logo" src="logo.png" alt="토트 그 너머의 비밀">
@@ -47,10 +36,8 @@
         
         <div class="system-box intro-system-box" id="intro-system-box" style="display:none;">
           <div class="system-tag">[SYSTEM]</div>
-          <div class="system-text" id="intro-system-text">
-            마법사의 장난으로 주민들의 마음과 행동이 서로 엇갈려버린 미스터리 마을입니다. 이곳에 배치될 새로운 NPC 캐릭터를 생성합니다.
-          </div>
-          <div class="click-prompt">◀ Touch to Enter ▶</div>
+          <div class="system-text story-text" id="intro-system-text"></div>
+          <div class="click-prompt" id="intro-click-prompt" style="visibility:hidden;">◀ Touch to Enter ▶</div>
         </div>
       </div>
     </div>
@@ -166,6 +153,6 @@
       <img id="illust-img" src="" alt="세계관 속 일러스트">
     </div>
   </div>
-  <script src="script.js?v=1.7"></script>
+  <script src="script.js?v=2.0"></script>
 </body>
 </html>
