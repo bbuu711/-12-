@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+KR:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.0">
+  <link rel="stylesheet" href="style.css?v=3.1">
 </head>
 <body>
   <!-- Background Layers -->
@@ -54,7 +54,8 @@
         </label>
         <label class="register-field" for="reg-birth">
           <span class="register-label">생년월일</span>
-          <input type="date" id="reg-birth" min="1920-01-01">
+          <input type="text" id="reg-birth" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="예) 1998.03.15">
+          <span class="register-hint" id="reg-birth-hint">숫자 8자리로 입력해 주세요 (예: 19980315)</span>
         </label>
         <button class="btn btn-disabled" id="btn-register" disabled>모험 시작하기</button>
       </div>
@@ -174,6 +175,6 @@
       <img id="illust-img" src="" alt="세계관 속 일러스트">
     </div>
   </div>
-  <script src="script.js?v=3.0"></script>
+  <script src="script.js?v=3.1"></script>
 </body>
 </html>

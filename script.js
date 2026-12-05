@@ -693,7 +693,8 @@ const regBirth = document.getElementById('reg-birth');
 const btnRegister = document.getElementById('btn-register');
 let userName = '';
 let userBirth = '';
-regBirth.max = new Date().toISOString().slice(0, 10);
+const regBirthHint = document.getElementById('reg-birth-hint');
+const BIRTH_HINT = regBirthHint.textContent;
 
 function showRegister() {
   screenIntro.classList.remove('active');
@@ -703,10 +704,36 @@ function showRegister() {
   }, 300);
 }
 
+// Typed birthdate: "19980315" / "1998.03.15" / "1998-3-15" -> "1998-03-15" (or '' if invalid)
+function parseBirth(v) {
+  const m = v.trim().match(/^(\d{4})[.\-\/\s]?(\d{1,2})[.\-\/\s]?(\d{1,2})$/);
+  if (!m) return '';
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return '';
+  if (y < 1920 || dt > new Date()) return '';
+  return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+// Auto-insert dots while typing digits: 19980315 -> 1998.03.15
+regBirth.addEventListener('input', (e) => {
+  if (e.inputType && e.inputType.startsWith('delete')) return;
+  const digits = regBirth.value.replace(/\D/g, '').slice(0, 8);
+  let f = digits.slice(0, 4);
+  if (digits.length > 4) f += '.' + digits.slice(4, 6);
+  if (digits.length > 6) f += '.' + digits.slice(6, 8);
+  regBirth.value = f;
+});
+
 function validateRegister() {
   const okName = regName.value.trim().length > 0;
-  const b = regBirth.value;
-  const okBirth = /^\d{4}-\d{2}-\d{2}$/.test(b) && b >= regBirth.min && b <= regBirth.max;
+  const raw = regBirth.value.trim();
+  const okBirth = !!parseBirth(raw);
+  const digits = raw.replace(/\D/g, '');
+  const showError = digits.length >= 8 && !okBirth;
+  regBirth.classList.toggle('invalid', showError);
+  regBirthHint.classList.toggle('error', showError);
+  regBirthHint.textContent = showError ? '올바른 생년월일이 아니에요. 다시 확인해 주세요.' : BIRTH_HINT;
   const ok = okName && okBirth;
   btnRegister.disabled = !ok;
   btnRegister.className = ok ? 'btn btn-primary' : 'btn btn-disabled';
@@ -714,14 +741,14 @@ function validateRegister() {
 }
 regName.addEventListener('input', validateRegister);
 regBirth.addEventListener('input', validateRegister);
-regBirth.addEventListener('change', validateRegister);
 regName.addEventListener('keydown', (e) => { if (e.key === 'Enter') regBirth.focus(); });
+regBirth.addEventListener('keydown', (e) => { if (e.key === 'Enter') btnRegister.click(); });
 
 btnRegister.addEventListener('click', () => {
   if (!validateRegister()) return;
   sound.playConfirm();
   userName = regName.value.trim();
-  userBirth = regBirth.value;
+  userBirth = parseBirth(regBirth.value);
   screenRegister.classList.remove('active');
   startQuiz();
 });

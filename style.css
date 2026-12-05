@@ -1538,3 +1538,8 @@ body {
 /* Result page uses the same KMU80 Sungkok Serif everywhere */
 #screen-result, #screen-result * { font-family: 'KMU80SungkokSerif', serif !important; }
 #screen-result .radar-label, #screen-result .radar-score { font-family: 'KMU80SungkokSerif', serif !important; }
+
+/* Typed birthdate hint */
+.register-hint { display:block; margin-top:6px; font-size:0.85rem; color: rgba(214,211,245,0.6); }
+.register-hint.error { color:#ff8a8a; }
+.register-field input.invalid { border-color:#ff6b6b; box-shadow:0 0 0 3px rgba(255,107,107,0.18); }
