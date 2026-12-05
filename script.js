@@ -518,8 +518,7 @@ function renderRadar(container, scores, topType) {
     const [lx, ly] = pt(i, R + 24);
     const c = Math.cos(-Math.PI / 2 + (i * 2 * Math.PI) / N);
     const anchor = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle';
-    svg += `<text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}" class="radar-label${t === topType ? ' top' : ''}">${t}번 ${enneaTypes[t].name}</text>`;
-    svg += `<text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="${anchor}" class="radar-score${t === topType ? ' top' : ''}">${scores[t]}점</text>`;
+    svg += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" class="radar-label${t === topType ? ' top' : ''}">${t}번 ${enneaTypes[t].name}</text>`;
   });
   svg += `</svg>`;
   container.innerHTML = svg;
