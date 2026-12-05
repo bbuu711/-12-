@@ -1543,3 +1543,29 @@ body {
 .register-hint { display:block; margin-top:6px; font-size:0.85rem; color: rgba(214,211,245,0.6); }
 .register-hint.error { color:#ff8a8a; }
 .register-field input.invalid { border-color:#ff6b6b; box-shadow:0 0 0 3px rgba(255,107,107,0.18); }
+
+/* ===== Result page readability: wider letter-spacing, roomier sub-sections ===== */
+#screen-result .result-description,
+#screen-result .pc-box li,
+#screen-result .overcome-list li,
+#screen-result .compat-desc,
+#screen-result .result-tagline {
+  letter-spacing: 0.045em;
+  line-height: 1.9;
+}
+#screen-result .result-description { font-size: 1.02rem; line-height: 2; }
+#screen-result .pc-box li { font-size: 0.92rem; margin-bottom: 12px; }
+#screen-result .overcome-list li { font-size: 0.95rem; padding: 13px 14px 13px 40px; margin-bottom: 12px; }
+#screen-result .compat-desc { font-size: 0.86rem; margin-top: 8px; }
+
+/* Clear gaps between 서사 / 장점·보완점 / 극복방법 / 궁합 / 그래프 */
+#screen-result .result-body > * + * { margin-top: 34px !important; }
+#screen-result .result-body > .profile-section,
+#screen-result .result-body > .pros-cons,
+#screen-result .result-body > .compatibility-section,
+#screen-result .result-body > .stats-section { padding-top: 26px; border-top: 1px dashed rgba(253, 224, 71, 0.22); }
+#screen-result .section-title { font-size: 1.12rem; letter-spacing: 0.04em; margin-bottom: 14px; }
+#screen-result .pros-cons { gap: 14px; }
+#screen-result .pc-box { padding: 16px 14px; }
+#screen-result .pc-title { font-size: 1.02rem; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dotted currentColor; }
+#screen-result .compatibility-section { display: grid; gap: 14px; }

@@ -169,8 +169,7 @@ function radarSVG(scores, top) {
     const t = i + 1, [lx, ly] = pt(i, R + 26);
     const c = Math.cos(-Math.PI / 2 + (i * 2 * Math.PI) / N);
     const anchor = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle';
-    svg += `<text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}" class="r-label${t === top ? ' top' : ''}">${t}번 ${REPORT[t].name}</text>`;
-    svg += `<text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="${anchor}" class="r-score${t === top ? ' top' : ''}">${scores[t]}점</text>`;
+    svg += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" class="r-label${t === top ? ' top' : ''}">${t}번 ${REPORT[t].name}</text>`;
   }
   return svg + `</svg>`;
 }
@@ -224,7 +223,6 @@ function renderDetail(r) {
           <div class="top-medal">${medals[k]} <span>${k + 1}위</span></div>
           <div class="top-img"><img src="${typeImage(t)}" alt="${t}번 ${REPORT[t].name}" loading="lazy" onerror="this.parentNode.innerHTML='<span class=&quot;img-fallback&quot;>${REPORT[t].badge}</span>'"></div>
           <div class="top-name">${t}번 ${REPORT[t].name}</div>
-          <div class="top-score"><b>${s[t]}</b> / ${MAX_TYPE}</div>
           ${bar(s[t], MAX_TYPE, 'gold')}
           <div class="top-tag">${REPORT[t].tagline}</div>
         </article>`).join('')}
@@ -239,7 +237,6 @@ function renderDetail(r) {
           <div class="type-row ${r.top3.includes(t) ? 'hl' : ''} ${t === dom ? 'top' : ''}">
             <span class="type-label"><span class="type-badge">${REPORT[t].badge}</span>${t}번 ${REPORT[t].name}</span>
             ${bar(s[t], MAX_TYPE, t === dom ? 'gold' : r.top3.includes(t) ? 'amber' : '')}
-            <span class="type-val">${s[t]}<small>점 · ${rankOf[t]}위</small></span>
           </div>`).join('')}
       </div>
       <div class="radar-box">${radarSVG(s, dom)}</div>
@@ -259,7 +256,6 @@ function renderDetail(r) {
           <div class="center-icon">${c.icon}</div>
           <div class="center-name">${c.name}</div>
           <div class="center-sub">${c.sub} · ${c.types.join('·')}번</div>
-          <div class="center-score"><b>${c.sum}</b> / ${MAX_CENTER} <small>(${Math.round((c.sum / total) * 100)}%)</small></div>
           ${bar(c.sum, MAX_CENTER, c === mainCenter ? 'gold' : '')}
         </article>`).join('')}
     </div>

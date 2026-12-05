@@ -357,3 +357,44 @@ button { font-family: inherit; }
   .profile-grid { grid-template-columns: 1fr 1fr; }
   .type-row { grid-template-columns: 112px 1fr 66px; font-size: 13.5px; }
 }
+
+/* ===== Readability: graphs only, wider letter-spacing, roomier sub-sections ===== */
+.type-row { grid-template-columns: 128px 1fr; }
+@media (max-width: 560px) { .type-row { grid-template-columns: 112px 1fr; } }
+.type-row .meter { height: 14px; }
+
+/* Body text: wider tracking + taller lines */
+.story-box p, .pc li b, .pc li span, .syn-item p, .arrow-card p, .overcome li,
+.compat-card p, .counsel-tip p, .center-desc, .profile-tagline, .top-tag {
+  letter-spacing: 0.045em;
+  line-height: 1.9;
+}
+.story-box p { font-size: 16px; line-height: 2; }
+.pc li b { font-size: 15.5px; line-height: 1.7; }
+.pc li span { font-size: 14px; line-height: 1.8; }
+.pc ul { gap: 16px; }
+.syn-item p { font-size: 15.5px; }
+.arrow-card p { font-size: 14px; }
+.overcome li { font-size: 15.5px; padding: 14px 16px 14px 48px; }
+.overcome ol { gap: 12px; }
+.compat-card p { font-size: 14.5px; }
+
+/* Sub-sections inside "이 사람의 특징": clear separation */
+.story-box, .pc-grid, .synergy, .overcome, .compat { margin-bottom: 34px; }
+.pc-grid, .compat { gap: 18px; }
+.sub-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 19px; letter-spacing: 0.04em;
+  margin-bottom: 14px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(244, 201, 108, 0.25);
+}
+.pc .sub-title { border-bottom-color: currentColor; border-bottom-style: dotted; }
+.syn-item { padding: 16px 0; gap: 16px; }
+.arrow-grid { gap: 14px; }
+.arrow-card { padding: 14px 16px; }
+.arrow-head { margin-bottom: 8px; letter-spacing: 0.03em; }
+.pc, .compat-card { padding: 18px 20px; }
+.synergy { padding: 20px 20px 8px; }
+.report-sec { padding: 26px 24px 28px; margin-bottom: 24px; }
+.report-sec > :last-child { margin-bottom: 0; }
+.center-desc { margin-top: 20px; padding: 14px 16px; }
