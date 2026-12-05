@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+KR:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2.1">
+  <link rel="stylesheet" href="style.css?v=3.0">
 </head>
 <body>
   <!-- Background Layers -->
@@ -39,6 +39,24 @@
           <div class="system-text story-text" id="intro-system-text"></div>
           <div class="click-prompt" id="intro-click-prompt" style="visibility:hidden;">◀ Touch to Enter ▶</div>
         </div>
+      </div>
+    </div>
+
+    <!-- 1-B. Adventurer registration (name + birthdate) -->
+    <div id="screen-register" class="screen">
+      <div class="card register-card">
+        <div class="register-tag">[ADVENTURER]</div>
+        <h2 class="register-title">모험가 등록</h2>
+        <p class="register-desc">마을에 들어가기 전에 당신의 이름을 기록해 주세요.</p>
+        <label class="register-field" for="reg-name">
+          <span class="register-label">이름</span>
+          <input type="text" id="reg-name" maxlength="20" autocomplete="name" placeholder="이름을 입력해 주세요">
+        </label>
+        <label class="register-field" for="reg-birth">
+          <span class="register-label">생년월일</span>
+          <input type="date" id="reg-birth" min="1920-01-01">
+        </label>
+        <button class="btn btn-disabled" id="btn-register" disabled>모험 시작하기</button>
       </div>
     </div>
 
@@ -137,6 +155,9 @@
           </div>
         </div>
 
+        <div class="report-link-row">
+          <a class="btn-report-link" id="btn-report-link" href="#" style="display:none;">📜 결과 상세보기</a>
+        </div>
         <div class="result-footer" style="display: flex; gap: 12px; align-items: center;">
           <button class="btn btn-primary submit-btn" id="btn-submit" style="flex: 1; margin-top: 15px;">제출</button>
           <button class="btn btn-secondary" id="btn-detail" style="flex: 1; background: #fff; color: #111; border: none; font-weight: bold; font-size: 20px; padding: 18px 0; border-radius: 12px; margin-top: 15px; box-shadow: 0 6px 20px rgba(255,255,255,0.15); display: none;">자세히 보기</button>
@@ -153,6 +174,6 @@
       <img id="illust-img" src="" alt="세계관 속 일러스트">
     </div>
   </div>
-  <script src="script.js?v=2.0"></script>
+  <script src="script.js?v=3.0"></script>
 </body>
 </html>

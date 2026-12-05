@@ -1477,3 +1477,64 @@ body {
 /* Test body uses the same story font (KMU80 Sungkok Serif) */
 #screen-quiz .quiz-card, #screen-quiz .quiz-card * { font-family: 'KMU80SungkokSerif', serif !important; }
 
+
+/* ===== v5: registration card, report link, result font ===== */
+
+/* Adventurer registration */
+#screen-register.active { display: flex; align-items: center; justify-content: center; min-height: calc(100dvh - 60px); }
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 22px 24px;
+  border: 2px solid rgba(253, 224, 71, 0.55);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(253, 224, 71, 0.06);
+  animation: cardSwap 0.45s ease-out both;
+  font-family: 'KMU80SungkokSerif', serif;
+}
+.register-tag { font-family: 'VT323', monospace; font-size: 1.4rem; color: #fde047; letter-spacing: 1px; text-shadow: 0 0 8px rgba(253, 224, 71, 0.5); }
+.register-title { font-family: 'KMU80SungkokSerif', serif; font-size: 1.7rem; color: #fff; margin: 4px 0 6px; }
+.register-desc { color: #d6d3f5; font-size: 1rem; line-height: 1.6; margin-bottom: 20px; word-break: keep-all; }
+.register-field { display: block; margin-bottom: 16px; }
+.register-label { display: block; color: #fde047; font-size: 0.98rem; margin-bottom: 6px; }
+.register-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-family: 'KMU80SungkokSerif', serif;
+  font-size: 1.08rem;
+  color-scheme: dark;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.register-field input:focus { border-color: #fde047; box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.18); }
+.register-field input::placeholder { color: rgba(214, 211, 245, 0.45); }
+#btn-register { margin-top: 8px; font-family: 'KMU80SungkokSerif', serif; }
+
+/* Small "결과 상세보기" link above the 자세히 보기 button */
+.report-link-row { display: flex; justify-content: flex-end; margin-top: 14px; min-height: 0; }
+.btn-report-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1b1405;
+  background: linear-gradient(135deg, #fde047, #f5b942);
+  box-shadow: 0 4px 14px rgba(253, 224, 71, 0.35);
+  text-decoration: none;
+  animation: reportLinkIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-report-link:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(253, 224, 71, 0.5); }
+@keyframes reportLinkIn { from { opacity: 0; transform: translateY(6px) scale(0.9); } to { opacity: 1; transform: none; } }
+.report-link-row + .result-footer .btn { margin-top: 8px !important; }
+
+/* Result page uses the same KMU80 Sungkok Serif everywhere */
+#screen-result, #screen-result * { font-family: 'KMU80SungkokSerif', serif !important; }
+#screen-result .radar-label, #screen-result .radar-score { font-family: 'KMU80SungkokSerif', serif !important; }

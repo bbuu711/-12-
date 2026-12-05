@@ -681,9 +681,49 @@ introSystemBox.addEventListener('click', () => {
       typeStoryPage(storyIndex);
     } else {
       introTypingDone = false;
-      startQuiz();
+      showRegister();
     }
   }
+});
+
+// --- Adventurer registration (name + birthdate) before the gender step ---
+const screenRegister = document.getElementById('screen-register');
+const regName = document.getElementById('reg-name');
+const regBirth = document.getElementById('reg-birth');
+const btnRegister = document.getElementById('btn-register');
+let userName = '';
+let userBirth = '';
+regBirth.max = new Date().toISOString().slice(0, 10);
+
+function showRegister() {
+  screenIntro.classList.remove('active');
+  setTimeout(() => {
+    screenRegister.classList.add('active');
+    regName.focus();
+  }, 300);
+}
+
+function validateRegister() {
+  const okName = regName.value.trim().length > 0;
+  const b = regBirth.value;
+  const okBirth = /^\d{4}-\d{2}-\d{2}$/.test(b) && b >= regBirth.min && b <= regBirth.max;
+  const ok = okName && okBirth;
+  btnRegister.disabled = !ok;
+  btnRegister.className = ok ? 'btn btn-primary' : 'btn btn-disabled';
+  return ok;
+}
+regName.addEventListener('input', validateRegister);
+regBirth.addEventListener('input', validateRegister);
+regBirth.addEventListener('change', validateRegister);
+regName.addEventListener('keydown', (e) => { if (e.key === 'Enter') regBirth.focus(); });
+
+btnRegister.addEventListener('click', () => {
+  if (!validateRegister()) return;
+  sound.playConfirm();
+  userName = regName.value.trim();
+  userBirth = regBirth.value;
+  screenRegister.classList.remove('active');
+  startQuiz();
 });
 
 // --- Quiz stage hero: walking + items collected from answers ---
@@ -976,6 +1016,15 @@ btnNext.addEventListener('click', () => {
   }
 });
 
+// Top N types by score (ties follow the same priority as the main result)
+function getTopTypes(n) {
+  return tiePriority
+    .map((t, i) => ({ t, s: userScores[t], i }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, n)
+    .map(o => o.t);
+}
+
 // --- Results Calculation & Rendering ---
 function showResults() {
   sound.playSuccess();
@@ -1100,38 +1149,47 @@ btnSubmit.addEventListener('click', async () => {
     const isBeta = !!document.getElementById('screen-form');
     let payload;
     const nowTimestamp = new Date().toISOString(); // Current date and time in ISO format
-    if (isBeta) {
-      payload = {
-        name: betaName ? betaName.value.trim() : "Unknown",
-        age: betaAge ? betaAge.value.trim() : "Unknown",
-        job: betaJob ? betaJob.value.trim() : "Unknown",
-        contact: betaContact ? betaContact.value.trim() : "Unknown",
-        npc_type: npcType,
-        items: itemsStr,
-        answers: answersStr,
-        created_at: nowTimestamp
-      };
-    } else {
-      payload = {
-        npc_type: npcType,
-        items: itemsStr,
-        answers: answersStr,
-        created_at: nowTimestamp
-      };
-    }
+    // Unique code used by the report page link (/counselor/?code=...)
+    const resultCode = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)));
+    const legacyPayload = {
+      npc_type: npcType,
+      items: itemsStr,
+      answers: answersStr,
+      created_at: nowTimestamp
+    };
+    payload = {
+      ...legacyPayload,
+      name: userName,
+      birthdate: userBirth || null,
+      gender: userGender,
+      scores: { ...userScores },
+      top_types: getTopTypes(3),
+      dominant_type: dominantType,
+      result_code: resultCode
+    };
     // Results table in the new Supabase project
     const tableName = 'NPC_tester';
     const SUPABASE_URL = 'https://dbgwxhcseumuclpkbhdg.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_PdnUuN1J7xDkzuh_WAscMg_hwfPpAgS';
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/${tableName}`, {
+    const postRow = (body) => fetch(`${SUPABASE_URL}/rest/v1/${tableName}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "apikey": SUPABASE_KEY,
         "Prefer": "return=minimal"
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(body)
     });
+    let response = await postRow(payload);
+    let savedWithCode = true;
+    // If the new columns haven't been added yet (SQL not run), still save the basic result
+    if (!response.ok && response.status === 400) {
+      const t = await response.clone().text().catch(() => '');
+      if (/column|PGRST204/i.test(t)) {
+        response = await postRow(legacyPayload);
+        savedWithCode = false;
+      }
+    }
 
     if (!response.ok) {
       let errBody = "";
@@ -1146,6 +1204,11 @@ btnSubmit.addEventListener('click', async () => {
     btnSubmit.style.background = "#4CAF50"; // Green color
     btnSubmit.style.color = "#fff";
     btnSubmit.style.opacity = "1";
+    if (savedWithCode) {
+      const link = document.getElementById('btn-report-link');
+      link.href = `/counselor/?code=${encodeURIComponent(resultCode)}`;
+      link.style.display = 'inline-flex';
+    }
     // Keep it disabled so they don't submit twice
   } catch (error) {
     console.error("Submission error:", error);

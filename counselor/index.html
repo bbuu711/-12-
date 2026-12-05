@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모험가 기록 보관소 | NPC 에니어그램 결과</title>
+  <meta name="description" content="미스터리 마을 NPC 에니어그램 검사 결과를 열람하는 상담용 결과 보관소입니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="counselor.css?v=1.0">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="stars s1"></div><div class="stars s2"></div></div>
+
+  <header class="top-bar">
+    <a class="brand" href="/counselor/" id="brand-home">
+      <span class="brand-emblem">📜</span>
+      <span class="brand-text">
+        <span class="brand-en">ADVENTURER ARCHIVE</span>
+        <span class="brand-ko">모험가 기록 보관소</span>
+      </span>
+    </a>
+    <a class="top-link" href="/" id="link-test">검사하러 가기 ▸</a>
+  </header>
+
+  <main class="wrap">
+    <!-- List view -->
+    <section id="view-list" class="view" aria-labelledby="list-title">
+      <div class="plaque">
+        <span class="plaque-en">QUEST LOG</span>
+        <h1 id="list-title">제출된 검사 결과</h1>
+      </div>
+
+      <div class="toolbar panel">
+        <div class="search-box">
+          <span class="search-icon">🔎</span>
+          <input type="search" id="search-input" placeholder="이름으로 검색" autocomplete="off">
+        </div>
+        <div class="toolbar-right">
+          <span class="count-chip" id="count-chip">— 건</span>
+          <button class="btn-game" id="btn-refresh" type="button">⟳ 새로고침</button>
+        </div>
+      </div>
+
+      <div id="list-container" class="list"></div>
+    </section>
+
+    <!-- Detail view -->
+    <section id="view-detail" class="view" hidden>
+      <button class="btn-game btn-back" id="btn-back" type="button">◂ 전체 목록</button>
+      <div id="detail-container"></div>
+    </section>
+  </main>
+
+  <footer class="foot">© 미스터리 마을 · NPC Enneagram Report</footer>
+
+  <script src="report-data.js?v=1.0"></script>
+  <script src="counselor.js?v=1.0"></script>
+</body>
+</html>
